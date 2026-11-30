@@ -1,5 +1,28 @@
 # VNC usage — see and control Chrome on the Hostinger VPS
 
+docker compose down
+VNC=1 docker compose up -d --build
+
+
+
+step-1: (connection create korbo with vps and local machine ( terminal-1))
+ssh -L 5901:localhost:5900 root@72.62.251.160
+
+step-2: (terminal-2 run )
+open vnc://localhost:5901
+password: zehi1234
+
+
+step-3: (vps er docker e dhuke )
+docker ps -a 
+docker exec -it  < container_id > sh
+python login_profile.py hasan
+
+
+
+
+
+
 ## What VNC is and why we need it
 
 VNC (Virtual Network Computing) lets you **see and control another computer's screen** from your own machine (similar idea to TeamViewer / AnyDesk).
