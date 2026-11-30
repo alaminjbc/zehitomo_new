@@ -1,6 +1,6 @@
 {
   "mode": "round_robin",
-  "profiles": ["tasnia","hasan"],
+  "profiles": ["hasan"],
   "service": "エアコンクリーニング",
   "options": "combination_creation/Output/options_testing.json",
   "output": "output.json",
