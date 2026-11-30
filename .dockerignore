@@ -11,6 +11,7 @@ __pycache__
 profiles
 credentials
 data
+logs
 output*.json
 zehitomo_main.csv
 *.md

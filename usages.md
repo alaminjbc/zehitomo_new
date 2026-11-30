@@ -283,6 +283,8 @@ MODE=round_robin ./scripts/run_rotate.sh
 ./scripts/run_rotate.sh scripts/rotate_config.json
 ```
 
+Each run also writes a full copy of the terminal output to `logs/rotate_YYYYMMDD_HHMMSS.log` (the script prints the path at the start). The folder is created automatically and is gitignored.
+
 The individual scripts still work and also read the same JSON (CLI profile args override `profiles` if given):
 
 ```bash

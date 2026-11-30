@@ -39,6 +39,16 @@ if [[ $# -ge 1 ]]; then
   ROTATE_CONFIG="$1"
 fi
 
+# One log file per run: logs/rotate_YYYYMMDD_HHMMSS.log
+# PYTHONUNBUFFERED so Python lines show up live (stdout is a pipe via tee).
+mkdir -p "$ROOT/logs"
+LOG_FILE="$ROOT/logs/rotate_$(date +%Y%m%d_%H%M%S).log"
+export PYTHONUNBUFFERED=1
+exec > >(tee -a "$LOG_FILE") 2>&1
+echo "Log file : $LOG_FILE"
+echo "Started  : $(date '+%Y-%m-%d %H:%M:%S %Z')"
+trap 'status=$?; echo; echo "Finished : $(date "+%Y-%m-%d %H:%M:%S %Z")  exit=$status"' EXIT
+
 load_rotate_config "$ROTATE_CONFIG"
 # MODE=round_robin ./scripts/run_rotate.sh overrides JSON for one run.
 if [[ "$OVERRIDE_MODE" != "__UNSET__" ]]; then
