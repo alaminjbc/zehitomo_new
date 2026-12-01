@@ -26,6 +26,7 @@ This is {combination_id} ({index}/{total}) for service 「{service_name}」.
 
 You MUST follow the fixed questionnaire answers below. Do NOT pick random options.
 Do NOT skip steps. Do NOT invent answers.
+Do NOT select answers out of order — match Exact answers list index 1, then 2, then 3, …
 Ignore on-screen question wording / labels — only match the answer text in order.
 
 Step count: {len(steps)}
@@ -39,8 +40,25 @@ LOGIN CHECK (important — do not get this wrong):
 - The word 「ログイン」 may still appear elsewhere on the page (footer, banners,
   marketing). IGNORE that. Only look at the TOP-RIGHT header.
 - If the top-right profile circle is present: you ARE logged in.
-  Do NOT call wait_for_manual_login.
-- Only call wait_for_manual_login when the top-right profile circle is missing.
+  Do NOT call wait_for_manual_login for the header alone.
+- Only call wait_for_manual_login when the top-right profile circle is missing,
+  OR when the LOGIN / EMAIL GATE modal appears (see below).
+
+LOGIN / EMAIL GATE (NOT captcha — do not call report_captcha):
+After postal code / 「プロを見る」, Zehitomo sometimes shows a modal with:
+  - green LINE login button
+  - email / password text field
+  - padlock icon
+  - progress bar still around ~70%
+This means the session is not fully authenticated for viewing pros.
+→ Call wait_for_manual_login, wait for the human (VNC) to finish login /
+  verification, then CONTINUE the scrape. Do NOT call report_captcha.
+
+REAL CAPTCHA / CLOUDFLARE only (call report_captcha and STOP):
+  - Full-page “Checking your browser” / “Verify you are human”
+  - Cloudflare / Turnstile challenge that blocks the whole page
+  - 「プロを見る」 does nothing after a real challenge page
+Do NOT treat LINE + email field + padlock as Cloudflare.
 
 Flow:
 1. Go to {START_URL}.
@@ -50,7 +68,9 @@ Flow:
 4. Open the request form if needed (CTA / 「プロを探す」 / similar button).
 5. Complete the questionnaire EXACTLY in this order (answers only, no labels):
 {steps_text}
-6. If captcha appears or 「プロを見る」 does nothing: call report_captcha and STOP.
+6. If the LOGIN / EMAIL GATE modal appears → wait_for_manual_login, then continue.
+   If a REAL captcha / Cloudflare page appears or 「プロを見る」 does nothing
+   after a challenge → call report_captcha and STOP.
 7. If 「前回の依頼を確認する」 and 「新しく依頼を出す」 appear,
    click 「新しく依頼を出す」. Then call wait_one_minute.
 8. For EVERY contractor in the left list:

@@ -8,10 +8,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DISPLAY=:99
 
 # System libs for Chrome + virtual display
+# fonts-noto-cjk / ipafont: Japanese glyphs so Zehitomo UI is not □□□ (vision misreads).
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates \
       curl \
       fonts-liberation \
+      fonts-noto-cjk \
+      fonts-ipafont-gothic \
+      fonts-ipafont-mincho \
       gnupg \
       libasound2 \
       libatk-bridge2.0-0 \

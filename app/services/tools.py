@@ -26,15 +26,22 @@ def build_tools() -> Tools:
     tools = Tools()
 
     @tools.action(
-        "Wait for the user to manually complete login, then continue. "
-        "ONLY call this when there is NO circular profile/avatar button "
-        "in the TOP-RIGHT of the header. Seeing the word 「ログイン」 "
-        "somewhere else on the page does NOT mean logged out.",
+        "Wait for the user to manually complete login or email verification, "
+        "then continue. Call this when: (1) TOP-RIGHT profile avatar is missing, "
+        "OR (2) after postal code a modal shows LINE login + email field + "
+        "padlock (login/email gate — NOT Cloudflare). "
+        "Do NOT call this for a full-page Cloudflare challenge.",
         param_model=NoParamsAction,
     )
-    async def wait_for_manual_login(_: NoParamsAction) -> ActionResult:
+    async def wait_for_manual_login(
+        _: NoParamsAction,
+        browser_session=None,
+    ) -> ActionResult:
+        if browser_session is not None:
+            await save_browser_screenshot(browser_session, tag="login_gate")
         print(
-            "\nNot logged in. Log in manually in the browser, then press ENTER here."
+            "\n[login-gate] Need manual login / email verification in the browser "
+            "(VNC). Finish it, then press ENTER here to continue."
         )
         await asyncio.to_thread(input, "Press ENTER when login is complete: ")
         return ActionResult(extracted_content="Manual login completed.")
@@ -49,7 +56,10 @@ def build_tools() -> Tools:
         return ActionResult(extracted_content="Finished waiting 60 seconds.")
 
     @tools.action(
-        "If captcha appears or 「プロを見る」 does nothing, call this and stop. "
+        "ONLY for a REAL Cloudflare / full-page captcha challenge, or when "
+        "「プロを見る」 does nothing after such a challenge. "
+        "Do NOT call this for LINE login + email field + padlock modals "
+        "(those are login gates — use wait_for_manual_login instead). "
         "Pass reason describing what you saw."
     )
     async def report_captcha(

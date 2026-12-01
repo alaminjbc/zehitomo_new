@@ -47,7 +47,11 @@ You should see `[entrypoint] starting Xvfb...` in terminal 1.
 
 **Mac (Apple Silicon):** `platform: linux/amd64` runs via Rosetta — often slow. Prefer **conda** for day-to-day local runs; use Docker on **Hostinger (amd64)** for deploy.
 
+**Rebuild after Dockerfile changes** (e.g. Japanese fonts): on the VPS run `git pull` then `docker-compose down && docker-compose up -d --build` (avoid `--force-recreate` on old compose v1).
+
 **Profiles:** Mac Chrome profiles do **not** work in Linux Chrome (cookies are encrypted with the macOS Keychain). Log in once on each machine / container that scrapes — see **1. Log in once** below.
+
+**Login gate vs captcha:** After postal code, Zehitomo may show a LINE + email + padlock modal. That is a **login/email gate** (agent should call `wait_for_manual_login` — finish it in VNC, press ENTER). Real Cloudflare is a full-page challenge → `report_captcha`. Missing JP fonts used to make the gate look like □□□ and get mislabeled as captcha; the image now installs `fonts-noto-cjk`.
 
 ### Move to Hostinger KVM
 
