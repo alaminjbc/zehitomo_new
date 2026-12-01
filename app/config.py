@@ -36,6 +36,7 @@ _ENV_SHEET = "ZEHITOMO_SHEET"
 _ENV_PROFILE_STATUS = "ZEHITOMO_PROFILE_STATUS"
 
 PROFILES_ROOT = ROOT / "profiles"
+SCREENSHOTS_DIR = ROOT / "screenshots"
 OPTIONS_FILE = resolve_path(
     os.getenv(_ENV_OPTIONS),
     ROOT / "combination_creation" / "options.json",

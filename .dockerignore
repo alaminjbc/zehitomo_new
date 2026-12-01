@@ -12,6 +12,7 @@ profiles
 credentials
 data
 logs
+screenshots
 output*.json
 zehitomo_main.csv
 *.md

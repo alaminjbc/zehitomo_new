@@ -1,0 +1,83 @@
+{
+  "options_file": "combination_creation/Output/options_testing.json",
+  "services": {
+    "エアコンクリーニング": {
+      "service_url": "https://www.zehitomo.com/home/cleaning/electronics-cleaning/air-conditioner-cleaner",
+      "last_profile": "azimon",
+      "combinations_done": {
+        "combination1": {
+          "steps": [
+            {
+              "label": "建物のタイプは何ですか？",
+              "select": "戸建タイプ"
+            },
+            {
+              "label": "いつ頃実施したいですか？",
+              "select": "可能な限り早く"
+            },
+            {
+              "label": "掃除するエアコンの種類は何ですか？",
+              "select": "家庭用"
+            },
+            {
+              "label": "駐車スペースはございますか？",
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "label": "エアコンは何台クリーニングしますか？",
+              "select": "1台"
+            },
+            {
+              "label": "ペットはいますか？",
+              "select": "いない"
+            },
+            {
+              "label": "郵便番号を入力して「プロを見る」",
+              "select": "182-0004"
+            }
+          ],
+          "postal_code": "182-0004",
+          "finished_at": "2026-12-01T09:47:14.509233+00:00",
+          "profile": "azimon",
+          "extracted_contractors": [
+            {
+              "contractor_name": "GRS",
+              "location": "東京都多摩市連光寺",
+              "phone_number": "08072040220",
+              "email": "daiking022@gmail.com",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/grs-2uvycMCr1/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "ミトリックスＰＲＯ",
+              "location": "東京都練馬区大泉町",
+              "phone_number": "090-6541-0911",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "冨樫",
+              "location": "東京都立川市泉町",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/冨樫-和夫-3qtdbXsDV/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 40,
+            "prompt_tokens": 568092,
+            "completion_tokens": 38090,
+            "total_tokens": 606182,
+            "llm_calls": 41,
+            "cost_usd": 0.282655,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007066
+          }
+        }
+      }
+    }
+  }
+}

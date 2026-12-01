@@ -183,6 +183,8 @@ Profiles are saved to `~/zehitomo_new/profiles/<name>/` on the VPS. Profiles fro
 
 ## 5. Test and run the scraper (inside the container)
 
+Keep the **VNC window open** the whole time — scrape Chrome draws on the same Xvfb screen, so you see the questionnaire and any Cloudflare captcha live.
+
 ```bash
 docker exec -it zehitomo_new_scrape_1 bash
 ```
@@ -203,6 +205,17 @@ python -m app.main tasnia --service 民泊清掃 --rerun --combination combinati
 ```
 
 `Missing profile: profiles/<name>` → that account is listed in `rotate_config.json` but not logged in on the VPS yet (step 4), or remove it from `"profiles"`.
+
+### Screenshots after captcha (review later)
+
+When captcha / hard errors hit, PNGs are saved under `~/zehitomo_new/screenshots/` on the VPS (bind-mounted). Example:
+
+```bash
+ls -lt screenshots/ | head
+# screenshots/20261201_100422_captcha_tasnia_combination1_....png
+```
+
+Copy to your Mac if needed: `scp root@<vps-ip>:~/zehitomo_new/screenshots/*.png ./`
 
 ---
 

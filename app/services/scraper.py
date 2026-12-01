@@ -26,6 +26,11 @@ from app.services.browser import (
     profile_path,
     trim_profile_logged,
 )
+from app.services.debug_capture import (
+    clear_capture_context,
+    save_browser_screenshot,
+    set_capture_context,
+)
 from app.services.options import (
     absolute_service_url,
     answers_from_steps,
@@ -159,6 +164,7 @@ def write_output(
 async def scrape_one(
     *,
     path: Path,
+    profile: str,
     service_name: str,
     service_url: str,
     combination_id: str,
@@ -181,6 +187,12 @@ async def scrape_one(
     removed = clear_stale_profile_locks(path)
     if removed:
         print(f"Cleared stale profile locks: {', '.join(removed)}")
+
+    set_capture_context(
+        profile=profile,
+        service=service_name,
+        combination_id=combination_id,
+    )
 
     # Must use real Google Chrome — login_profile.py wrote this user-data-dir
     # with Chrome. browser-use defaults to Playwright Chromium, which then
@@ -231,15 +243,20 @@ async def scrape_one(
             final = history.final_result()
             if not final:
                 if history_has_captcha(history):
+                    await save_browser_screenshot(browser, tag="captcha")
                     raise CaptchaDetected("CAPTCHA_DETECTED")
+                await save_browser_screenshot(browser, tag="no_result")
                 raise RuntimeError("No result (page not reached or LLM failed)")
             if _mentions_captcha(final) and "contractors" not in str(final).lower():
+                await save_browser_screenshot(browser, tag="captcha")
                 raise CaptchaDetected("CAPTCHA_DETECTED")
             try:
                 result = ScrapingResult.model_validate_json(final)
             except Exception:
                 if history_has_captcha(history):
+                    await save_browser_screenshot(browser, tag="captcha")
                     raise CaptchaDetected("CAPTCHA_DETECTED") from None
+                await save_browser_screenshot(browser, tag="bad_result")
                 raise
 
         if not result.combination_id:
@@ -253,6 +270,7 @@ async def scrape_one(
             if (c.contractor_name or "").strip()
         ]
         if history_has_captcha(history) and not usable:
+            await save_browser_screenshot(browser, tag="captcha")
             raise CaptchaDetected("CAPTCHA_DETECTED")
         if history_has_captcha(history) and usable:
             print(
@@ -260,7 +278,13 @@ async def scrape_one(
                 f"{len(usable)} contractor(s) were still extracted — saving them"
             )
         return result, llm_cost
+    except CaptchaDetected:
+        raise
+    except Exception:
+        await save_browser_screenshot(browser, tag="error")
+        raise
     finally:
+        clear_capture_context()
         await browser.kill()
 
 
@@ -360,6 +384,7 @@ async def run(
         try:
             result, llm_cost = await scrape_one(
                 path=path,
+                profile=profile,
                 service_name=service_name,
                 service_url=service_url,
                 combination_id=combo_id,

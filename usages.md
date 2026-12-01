@@ -102,20 +102,28 @@ Repeat with another name (`python login_profile.py tasnia`, …) for each accoun
 
 Full step-by-step guide (Mac / Linux viewer, password, troubleshooting): [`vnc_usages.md`](vnc_usages.md).
 
-The container has no real screen, so you watch Chrome through VNC.
+The container has no real screen, so you watch Chrome through VNC — **for login and for live scrapes** (same window shows the agent filling the form / hitting Cloudflare).
 
 ```bash
 # 1) on the VPS — start the container with VNC enabled
 VNC=1 docker compose up --build          # optional: VNC_PASSWORD=... in .env
 
 # 2) on your Mac — tunnel the VNC port (only exposed on the VPS's localhost)
-ssh -L 5900:localhost:5900 user@your-vps
-#    then Finder → Go → Connect to Server → vnc://localhost:5900
+ssh -L 5901:localhost:5900 user@your-vps
+open vnc://localhost:5901               # password = VNC_PASSWORD from .env
 
-# 3) on the VPS, second terminal
+# 3) on the VPS, second terminal — login once, then scrape while watching VNC
 docker compose exec scrape python login_profile.py alamin
-#    Chrome appears in the VNC window → log in → close Chrome → press ENTER
+docker compose exec scrape ./scripts/run_rotate.sh
 ```
+
+### Screenshots on captcha / errors
+
+When the agent hits captcha (or a hard scrape error), a PNG is written under `screenshots/` on the host (repo is bind-mounted in Docker), e.g.:
+
+`screenshots/20261201_100422_captcha_azimon_combination1_....png`
+
+The log also prints `[screenshot] saved ...`. Folder is gitignored.
 
 ### Docker on a Linux PC with a desktop — no VNC needed
 

@@ -16,6 +16,7 @@ from app.services.browser import (
     page_eval,
     page_goto,
 )
+from app.services.debug_capture import save_browser_screenshot
 from app.services.urls import (
     extract_other_website_urls,
 )
@@ -51,8 +52,13 @@ def build_tools() -> Tools:
         "If captcha appears or 「プロを見る」 does nothing, call this and stop. "
         "Pass reason describing what you saw."
     )
-    async def report_captcha(reason: str = "") -> ActionResult:
+    async def report_captcha(
+        reason: str = "",
+        browser_session=None,
+    ) -> ActionResult:
         print(f"[CAPTCHA] {reason or 'blocked'}")
+        if browser_session is not None:
+            await save_browser_screenshot(browser_session, tag="captcha")
         return ActionResult(
             extracted_content="CAPTCHA_DETECTED. Stop now.",
             error="CAPTCHA_DETECTED",
