@@ -26,10 +26,10 @@ def build_tools() -> Tools:
     tools = Tools()
 
     @tools.action(
-        "Wait for the user to manually complete login or email verification, "
-        "then continue. Call this when: (1) TOP-RIGHT profile avatar is missing, "
-        "OR (2) after postal code a modal shows LINE login + email field + "
-        "padlock (login/email gate — NOT Cloudflare). "
+        "Wait for the user to finish the post-postal LOGIN/EMAIL GATE modal "
+        "(LINE button + email field + padlock), then continue. "
+        "Do NOT call this for a missing top-right profile circle on the "
+        "homepage — keep scraping. "
         "Do NOT call this for a full-page Cloudflare challenge.",
         param_model=NoParamsAction,
     )

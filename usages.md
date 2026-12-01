@@ -51,7 +51,7 @@ You should see `[entrypoint] starting Xvfb...` in terminal 1.
 
 **Profiles:** Mac Chrome profiles do **not** work in Linux Chrome (cookies are encrypted with the macOS Keychain). Log in once on each machine / container that scrapes — see **1. Log in once** below.
 
-**Login gate vs captcha:** After postal code, Zehitomo may show a LINE + email + padlock modal. That is a **login/email gate** (agent should call `wait_for_manual_login` — finish it in VNC, press ENTER). Real Cloudflare is a full-page challenge → `report_captcha`. Missing JP fonts used to make the gate look like □□□ and get mislabeled as captcha; the image now installs `fonts-noto-cjk`.
+**Login gate vs captcha:** The agent does **not** pause for a missing top-right profile circle on the homepage — it continues the questionnaire. After postal code, Zehitomo may show a LINE + email + padlock modal (**login/email gate** → `wait_for_manual_login` in VNC, then ENTER). Real Cloudflare is a full-page challenge → `report_captcha`. The image installs `fonts-noto-cjk` so Japanese UI is readable.
 
 ### Move to Hostinger KVM
 

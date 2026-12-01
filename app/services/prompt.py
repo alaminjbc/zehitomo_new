@@ -32,27 +32,20 @@ Ignore on-screen question wording / labels — only match the answer text in ord
 Step count: {len(steps)}
 Exact answers list (in order): {json.dumps(answers, ensure_ascii=False)}
 
-LOGIN CHECK (important — do not get this wrong):
-- LOGGED IN = a circular profile / avatar button is visible in the TOP-RIGHT
-  corner of the site header.
-- LOGGED OUT = that top-right profile circle is missing, and the header shows
-  「ログイン」 / 「新規登録」 as header buttons instead.
-- The word 「ログイン」 may still appear elsewhere on the page (footer, banners,
-  marketing). IGNORE that. Only look at the TOP-RIGHT header.
-- If the top-right profile circle is present: you ARE logged in.
-  Do NOT call wait_for_manual_login for the header alone.
-- Only call wait_for_manual_login when the top-right profile circle is missing,
-  OR when the LOGIN / EMAIL GATE modal appears (see below).
+SKIP homepage login pause:
+- Do NOT call wait_for_manual_login because the top-right profile circle is
+  missing or the header shows 「ログイン」.
+- Always continue to the service page and questionnaire. Assume the saved
+  Chrome profile is already logged in.
 
-LOGIN / EMAIL GATE (NOT captcha — do not call report_captcha):
+LOGIN / EMAIL GATE after postal (NOT captcha — do not call report_captcha):
 After postal code / 「プロを見る」, Zehitomo sometimes shows a modal with:
   - green LINE login button
   - email / password text field
   - padlock icon
   - progress bar still around ~70%
-This means the session is not fully authenticated for viewing pros.
-→ Call wait_for_manual_login, wait for the human (VNC) to finish login /
-  verification, then CONTINUE the scrape. Do NOT call report_captcha.
+→ Call wait_for_manual_login ONLY for that modal, wait for the human (VNC),
+  then CONTINUE. Do NOT call report_captcha for it.
 
 REAL CAPTCHA / CLOUDFLARE only (call report_captcha and STOP):
   - Full-page “Checking your browser” / “Verify you are human”
@@ -61,19 +54,19 @@ REAL CAPTCHA / CLOUDFLARE only (call report_captcha and STOP):
 Do NOT treat LINE + email field + padlock as Cloudflare.
 
 Flow:
-1. Go to {START_URL}.
-2. Check login using the TOP-RIGHT profile circle rule above.
-3. Go directly to the service page:
+1. Go to {START_URL} (optional quick open — do not stop for login).
+2. Go directly to the service page:
    {service_url}
-4. Open the request form if needed (CTA / 「プロを探す」 / similar button).
-5. Complete the questionnaire EXACTLY in this order (answers only, no labels):
+3. Open the request form if needed (CTA / 「プロを探す」 / similar button).
+4. Complete the questionnaire EXACTLY in this order (answers only, no labels):
 {steps_text}
-6. If the LOGIN / EMAIL GATE modal appears → wait_for_manual_login, then continue.
+5. If the LOGIN / EMAIL GATE modal appears after postal → wait_for_manual_login,
+   then continue.
    If a REAL captcha / Cloudflare page appears or 「プロを見る」 does nothing
    after a challenge → call report_captcha and STOP.
-7. If 「前回の依頼を確認する」 and 「新しく依頼を出す」 appear,
+6. If 「前回の依頼を確認する」 and 「新しく依頼を出す」 appear,
    click 「新しく依頼を出す」. Then call wait_one_minute.
-8. For EVERY contractor in the left list:
+7. For EVERY contractor in the left list:
    - click name → chat opens
    - click name at top of chat → details
    - get location; get phone/email from chat (empty string if missing)
@@ -91,7 +84,7 @@ Flow:
      → tool already returns to the Zehitomo request page.
        Do NOT use go_back. Do NOT open the homepage.
        Continue with the NEXT contractor on the left list.
-9. Return structured result with:
+8. Return structured result with:
    - postal_code = `{postal_code}`
    - service = 「{service_name}」
    - combination_id = `{combination_id}`
