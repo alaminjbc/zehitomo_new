@@ -2,7 +2,7 @@
   "mode": "round_robin",
   "profiles": ["tasnia"],
   "service": "エアコンクリーニング",
-  "options": "combination_creation/Output/options_testing.json",
+  "options": "combination_creation/Output/options_script1.json",
   "output": "output.json",
   "sheet": "zehitomo_main.csv",
   "profile_status": "scripts/profile_status.json",
