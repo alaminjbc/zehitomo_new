@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zehitomo — combinations and scrape</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Zehitomo run</h1>
+    <p class="lead">
+      Build the options JSON, then start the scraper. The page shows which
+      account and combination are running, plus each profile's status.
+    </p>
+
+    <form id="form">
+      <label class="drop" id="drop">
+        <input id="file" type="file" accept=".xlsx,.xlsm,.csv" />
+        <span class="drop-title">Sheet file</span>
+        <span class="drop-hint" id="file-name">.xlsx or .csv (row 1 = service_url)</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit" id="create">1. Create combinations</button>
+        <button type="button" id="scrape" class="secondary">2. Run scraper</button>
+      </div>
+    </form>
+
+    <section id="now">
+      <h2>Running now</h2>
+      <p id="now-line">Not running</p>
+    </section>
+
+    <section id="profiles">
+      <h2>Profile status</h2>
+      <p class="hint" id="cooldown-note"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Status</th>
+              <th>Last service</th>
+              <th>Last combination</th>
+              <th>Eligible after</th>
+            </tr>
+          </thead>
+          <tbody id="profile-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <h2>Result</h2>
+      <dl id="summary"></dl>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

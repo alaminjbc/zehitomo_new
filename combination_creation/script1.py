@@ -36,6 +36,7 @@ Output file name (default):
 
 Usage (from repo root):
     python combination_creation/script1.py
+    python combination_creation/ui_server.py   # upload page
     python combination_creation/script1.py --max-rows 5
     python combination_creation/script1.py \
         --xlsx combination_creation/Input/input_script_final.xlsx \
@@ -347,6 +348,114 @@ def build_options(
 # CLI
 # ---------------------------------------------------------------------------
 
+def find_service_sheet(xlsx: Path) -> str:
+    """First sheet whose A1 is service_url."""
+    from openpyxl import load_workbook
+
+    wb = load_workbook(xlsx, read_only=True, data_only=True)
+    try:
+        for name in wb.sheetnames:
+            first = next(wb[name].iter_rows(max_row=1, values_only=True), None)
+            if first and str(first[0] or "").strip().lower() == "service_url":
+                return name
+    finally:
+        wb.close()
+    raise ValueError(
+        f"No sheet in {xlsx.name} has 'service_url' in cell A1"
+    )
+
+
+def csv_to_xlsx(csv_path: Path, xlsx_path: Path) -> None:
+    import csv
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "upload"
+    with csv_path.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.reader(handle):
+            ws.append(row)
+    wb.save(xlsx_path)
+
+
+def generate_options_file(
+    source: Path,
+    *,
+    sheet_name: str | None = None,
+    max_rows: int | None = None,
+    question_types: Path | None = None,
+    output: Path | None = None,
+) -> dict[str, Any]:
+    """
+    Build options JSON for one sheet.
+
+    .csv is converted to the same row layout as the xlsx.
+    sheet_name=None picks the sheet whose first cell is service_url.
+    """
+    import tempfile
+
+    question_types = question_types or DEFAULT_QUESTION_TYPES
+    suffix = source.suffix.lower()
+    temp_xlsx: Path | None = None
+    try:
+        if suffix == ".csv":
+            handle = tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False)
+            handle.close()
+            temp_xlsx = Path(handle.name)
+            csv_to_xlsx(source, temp_xlsx)
+            work = temp_xlsx
+            sheet = "upload"
+        elif suffix in {".xlsx", ".xlsm"}:
+            work = source
+            sheet = sheet_name or find_service_sheet(source)
+        else:
+            raise ValueError("Upload an .xlsx or .csv file")
+
+        url_path, q_headers, rows = read_sheet(
+            work, sheet_name=sheet, max_rows=max_rows
+        )
+    finally:
+        if temp_xlsx is not None:
+            temp_xlsx.unlink(missing_ok=True)
+
+    if not rows:
+        raise ValueError("No combinations parsed — check the sheet.")
+
+    service_name, labels = lookup_service(question_types, url_path)
+    print(f"Service   : {service_name}")
+    if labels and len(labels) != len(q_headers):
+        print(
+            f"  ! question_types has {len(labels)} questions, "
+            f"sheet has {len(q_headers)} — falling back to Q headers "
+            "where labels run out"
+        )
+
+    payload = build_options(
+        service_name=service_name,
+        service_url=url_path,
+        q_headers=q_headers,
+        labels=labels,
+        rows=rows,
+    )
+    out = output or default_output_path(service_name, url_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=4) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Wrote     : {out.resolve()} "
+        f"(1 service, {len(rows)} combinations)"
+    )
+    return {
+        "service_name": service_name,
+        "service_url": url_path,
+        "output": out,
+        "combinations": len(rows),
+        "questions": len(q_headers),
+    }
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -402,39 +511,12 @@ def _ensure_openpyxl_or_reexec() -> None:
 def main() -> None:
     _ensure_openpyxl_or_reexec()
     args = parse_args()
-
-    url_path, q_headers, rows = read_sheet(
-        args.xlsx, sheet_name=args.sheet, max_rows=args.max_rows
-    )
-    if not rows:
-        raise SystemExit("No combinations parsed — check the sheet.")
-
-    service_name, labels = lookup_service(args.question_types, url_path)
-    print(f"Service   : {service_name}")
-    if labels and len(labels) != len(q_headers):
-        print(
-            f"  ! question_types has {len(labels)} questions, "
-            f"sheet has {len(q_headers)} — falling back to Q headers "
-            "where labels run out"
-        )
-
-    payload = build_options(
-        service_name=service_name,
-        service_url=url_path,
-        q_headers=q_headers,
-        labels=labels,
-        rows=rows,
-    )
-
-    output = args.output or default_output_path(service_name, url_path)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=4) + "\n",
-        encoding="utf-8",
-    )
-    print(
-        f"Wrote     : {output.resolve()} "
-        f"(1 service, {len(rows)} combinations)"
+    generate_options_file(
+        args.xlsx,
+        sheet_name=args.sheet,
+        max_rows=args.max_rows,
+        question_types=args.question_types,
+        output=args.output,
     )
 
 

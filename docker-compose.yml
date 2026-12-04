@@ -22,9 +22,13 @@ services:
       DISPLAY: ":99"
       # VNC=1 → x11vnc on :5900 for logging in (see usages.md). Optional VNC_PASSWORD in .env.
       VNC: "${VNC:-0}"
+      # Page listens on all container interfaces; the port below stays on the host loopback.
+      UI_HOST: "0.0.0.0"
+      UI_PORT: "8765"
     ports:
       # Host loopback only — reach it from your laptop via: ssh -L 5900:localhost:5900 user@vps
       - "127.0.0.1:5900:5900"
+      - "127.0.0.1:8765:8765"
     working_dir: /app
     shm_size: "2gb"
     tty: true

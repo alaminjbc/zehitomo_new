@@ -156,6 +156,83 @@ python scripts/trim_profiles.py
 python scripts/trim_profiles.py alamin azimon
 ```
 
+## UI page (create combinations + scrape)
+
+Local page that uploads the boss sheet, writes the options JSON, fills
+`service` and `options` in [`scripts/rotate_config.json`](scripts/rotate_config.json),
+then starts [`./scripts/run_rotate.sh`](scripts/run_rotate.sh).
+
+Edit `profiles`, `mode`, `sheet`, and `profile_status` in that JSON yourself —
+the page only updates `service` and `options`.
+
+### Mac (see Chrome on your desktop)
+
+Port `8765` must be free. If Docker already published it, stop the container first:
+
+```bash
+docker compose stop scrape
+# or: docker compose down
+```
+
+```bash
+conda activate zehitomo
+python combination_creation/ui_server.py
+```
+
+Open **http://127.0.0.1:8765**
+
+1. Choose the `.xlsx` or `.csv` (row 1 = `service_url`, row 2 = `Q1…Qn` + `location`)
+2. **Create combinations** → writes `combination_creation/Output/{日本語名}_{english-slug}.json` and updates `rotate_config.json`
+3. **Run scraper** → starts `./scripts/run_rotate.sh` (Chrome opens on the Mac)
+
+The page shows **Running now** (account + combination) and **Profile status** from
+[`scripts/profile_status.json`](scripts/profile_status.json). It does not show the raw log.
+
+`Ctrl+C` in the terminal that started `ui_server.py` stops the page **and** the scraper.
+
+### Docker on a VPS (watch Chrome with VNC)
+
+In `.env` on the VPS:
+
+```text
+VNC=1
+VNC_PASSWORD=choose-your-own
+```
+
+```bash
+# Terminal 1 — container (Xvfb + x11vnc + port 8765)
+docker compose down
+docker compose up -d --build
+docker logs <container_name> | grep entrypoint
+# expect: starting Xvfb ... and starting x11vnc on :5900
+
+# Terminal 2 — UI server inside the container
+docker compose exec scrape python combination_creation/ui_server.py
+```
+
+From your Mac, tunnel the page and VNC (use local `5901` if Screen Sharing owns 5900):
+
+```bash
+ssh -L 8765:localhost:8765 -L 5901:localhost:5900 root@<vps-ip>
+```
+
+- Page: **http://127.0.0.1:8765**
+- Chrome: `open vnc://localhost:5901` (password = `VNC_PASSWORD`, not your Mac password)
+
+Same two buttons as on the Mac. Profiles must already exist under `profiles/` on the
+VPS (log in once with VNC if needed: `docker compose exec scrape python login_profile.py <name>`).
+
+`Ctrl+C` in the `docker compose exec` terminal stops the page and the scraper it started.
+
+### Port already in use
+
+```text
+Already running. Open http://127.0.0.1:8765
+```
+
+Something else owns `8765` (often Docker). Either open that URL, or free the port
+(`docker compose stop scrape`) and start `ui_server.py` again.
+
 ## 2. Build questionnaire combinations
 
 Reads `sections.json` and writes `combination_creation/options.json`.

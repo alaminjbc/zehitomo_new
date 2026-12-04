@@ -1,7 +1,9 @@
 {
   "mode": "round_robin",
-  "profiles": ["tasnia"],
-  "service": "ハウスクリーニング",
+  "profiles": [
+    "tasnia"
+  ],
+  "service": "エアコンクリーニング",
   "options": "combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json",
   "output": "output.json",
   "sheet": "zehitomo_main.csv",
