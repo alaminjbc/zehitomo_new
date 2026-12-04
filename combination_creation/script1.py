@@ -12,23 +12,56 @@ Rules:
     have any number of questions. A Q column that is blank in every row
     (e.g. an unused Q5) is ignored.
   - A blank Q cell means "same as the previous row" (fill-forward,
-    per column). Rows before the first complete answer row are skipped.
+    per column).
+  - A row's question count is per row: it is the number of Q values
+    the row has after fill-forward. Trailing Q columns that no row so
+    far has filled do not count for that row, so one sheet can mix
+    e.g. 4-question rows (values up to Q4) and 6-question rows
+    (values up to Q6). A row with a blank in the middle of its filled
+    range is skipped as incomplete.
   - `location` is a numeric area id -> postal code is derived as
     7 digits NNN-NNNN (10010 -> 001-0010, 1000001 -> 100-0001).
   - Rows without a location are skipped. Duplicate
     (answers + postal_code) rows are written only once.
 
-"For all services":
-  The same template answers are copied to every service in
-  question_types.json (all services, no option matching/filtering).
-  Each service gets the combinations with its own question labels
-  (by question position) and its own service_url, in the same format
-  the scraper already uses (see Output/options_type_5_tokyo.json).
-  If a service has fewer questions than the template, the extra steps
-  fall back to the template header labels (Q1, Q2, ...).
+Matching (against question_types.json):
+  Take one template row: the header gives the question count
+  (Q1, Q2, ..., Qn) and the row gives one answer value per question.
+  A service MATCHES that row only when both are true:
+    1. the service has exactly n questions (the postal-code step in
+       question_types.json is not counted as a question), and
+    2. every answer value is one of the options of the service's
+       question at the same position (Q1 answer in question 1's
+       options, Q2 answer in question 2's options, ...).
+
+Output format (grouped by combination, one entry per template row):
+  {
+    "combination1": {
+      "steps": [{"select": "..."}, {"select": "..."}, ...],
+      "target_services": [
+        {"service_name": "...", "service_url": "/home/..."},
+        ... every service that matched this row ...
+      ],
+      "postal_code": "001-0010"        (from the row's `location`)
+    },
+    "combination2": { ... }
+  }
+  `steps` carry only the `select` values (no labels) and are shared
+  by all target services: the scraper's prompt is label-free and
+  matches the select values on screen in order (Q1, Q2, ...).
+  Rows that match no service are skipped (reported on stdout).
+
+  Example (current sheet, header Q1..Q6): the first rows have values
+  only up to Q4 (戸建タイプ / 可能な限り早く / 1R/1K/1DK/1LDK /
+  駐車場あり（無料）), so they are 4-question rows and match
+  ハウスクリーニング, 民泊清掃 and 空室クリーニング — combination1
+  lists those 3 as target_services. The row at location 10014 has
+  values up to Q6, so it is a 6-question row and matches only
+  グリストラップ清掃.
 
 Usage (from repo root):
     python combination_creation/script1.py
+    python combination_creation/script1.py --first-row   # only row 1 (test)
     python combination_creation/script1.py --max-rows 10
     python combination_creation/script1.py --service 民泊清掃
     python combination_creation/script1.py \
@@ -50,7 +83,7 @@ ROOT = HERE.parent
 
 DEFAULT_XLSX = HERE / "Input" / "Input_script1.xlsx"
 DEFAULT_SHEET = "combination_template"
-DEFAULT_QUESTION_TYPES = HERE / "question_types.json"
+DEFAULT_QUESTION_TYPES = HERE / "Input" / "question_types.json"
 DEFAULT_OUTPUT = HERE / "Output" / "options_script1.json"
 
 # ---------------------------------------------------------------------------
@@ -185,8 +218,15 @@ def read_template_rows(
         if location is None:
             skipped_no_location += 1
             continue
-        if any(a is None for a in filled):
-            # Before the first row that fills every Q — nothing to follow yet.
+
+        # Per-row answer count: trailing Q columns not filled yet (in
+        # this or any previous row) do not count for this row. A blank
+        # inside the filled range means the row cannot be answered yet.
+        last_filled = max(
+            (i for i, a in enumerate(filled) if a is not None), default=-1
+        )
+        filled = filled[: last_filled + 1]
+        if not filled or any(a is None for a in filled):
             skipped_incomplete += 1
             continue
 
@@ -216,7 +256,7 @@ def read_template_rows(
     print(f"Template  : {sheet_name} @ {xlsx.name}")
     print(f"Questions : {', '.join(q_headers)} ({len(q_headers)})")
     print(
-        f"Rows      : {len(rows)} combinations "
+        f"Rows      : {len(rows)} template rows "
         f"(skipped: {skipped_incomplete} incomplete, "
         f"{skipped_no_location} no-location, "
         f"{skipped_duplicate} duplicate)"
@@ -259,6 +299,37 @@ def load_services(path: Path = DEFAULT_QUESTION_TYPES) -> dict[str, dict]:
     return result
 
 
+def _normalize(text: Any) -> str:
+    """Collapse whitespace so sheet/service spacing differences still match."""
+    return " ".join(str(text or "").split())
+
+
+def match_service(
+    answers: list[str], steps_meta: list[dict[str, Any]]
+) -> list[str] | None:
+    """
+    Return the service's matched option texts for `answers`, or None.
+
+    A service matches only when it has exactly as many questions as
+    there are answers, and each answer is an option of the question at
+    the same position. Callers use None vs. a list as the match test;
+    the grouped output writes the row's own answer values as steps.
+    """
+    if len(steps_meta) != len(answers):
+        return None
+    selects: list[str] = []
+    for answer, step in zip(answers, steps_meta):
+        want = _normalize(answer)
+        matched = next(
+            (opt for opt in step["options"] if _normalize(opt) == want),
+            None,
+        )
+        if matched is None:
+            return None
+        selects.append(matched)
+    return selects
+
+
 def build_options(
     rows: list[dict[str, Any]],
     services: dict[str, dict],
@@ -267,47 +338,56 @@ def build_options(
     only_services: list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Copy the same template answers to every service.
+    Build one combination per template row, grouped by row.
 
-    Labels come from each service's own questions (same position);
-    if a service has fewer questions than the template, fall back to
-    the template header labels (Q1, Q2, ...).
+    Each combination holds the row's answers as label-free steps
+    (only `select` values, in Q1, Q2, ... order), every service that
+    matched the row as `target_services`, and the row's postal code.
+    Rows with no matching service are skipped.
     """
-    payload: dict[str, Any] = {}
     names = only_services if only_services else list(services.keys())
-
+    candidates: list[tuple[str, dict]] = []
     for name in names:
         block = services.get(name)
         if block is None:
             print(f"  ! service not in question_types.json: {name}")
             continue
-        steps_meta = block["steps"]
+        candidates.append((name, block))
 
-        service: dict[str, Any] = {"service_url": block["service_url"]}
-        for count, row in enumerate(rows, start=1):
-            answers = row["answers"]
-            steps = []
-            for i, answer in enumerate(answers):
-                if i < len(steps_meta) and steps_meta[i]["label"]:
-                    label = steps_meta[i]["label"]
-                elif q_headers and i < len(q_headers):
-                    label = q_headers[i]
-                else:
-                    label = f"Q{i + 1}"
-                steps.append({"label": label, "select": answer})
-            service[f"combination{count}"] = {
-                "steps": steps,
-                "postal_code": row["postal_code"],
-            }
+    payload: dict[str, Any] = {}
+    per_service: dict[str, int] = {}
+    skipped_rows = 0
+    for row in rows:
+        targets: list[dict[str, str]] = []
+        for name, block in candidates:
+            if match_service(row["answers"], block["steps"]) is None:
+                continue
+            targets.append(
+                {
+                    "service_name": name,
+                    "service_url": block["service_url"],
+                }
+            )
+            per_service[name] = per_service.get(name, 0) + 1
 
-        if len(service) > 1:
-            payload[name] = service
-            if only_services:
-                print(
-                    f"  {name}: {len(rows)} combinations "
-                    f"({block['service_url']})"
-                )
+        if not targets:
+            skipped_rows += 1
+            continue
 
+        steps = [{"select": answer} for answer in row["answers"]]
+        payload[f"combination{len(payload) + 1}"] = {
+            "steps": steps,
+            "target_services": targets,
+            "postal_code": row["postal_code"],
+        }
+
+    for name, count in per_service.items():
+        print(f"  {name}: matched {count} row(s)")
+    print(
+        f"Matched   : {len(per_service)} of {len(candidates)} services "
+        f"matched at least one row; "
+        f"{skipped_rows} row(s) matched no service"
+    )
     return payload
 
 
@@ -318,8 +398,10 @@ def build_options(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Build options JSON from the boss combination_template sheet, "
-            "copying the same answers to all services."
+            "Build options JSON from the boss combination_template sheet: "
+            "one combination per row, listing every service whose "
+            "questions match that row's answers (same count, same "
+            "position) as target_services."
         )
     )
     parser.add_argument("--xlsx", type=Path, default=DEFAULT_XLSX,
@@ -333,10 +415,13 @@ def parse_args() -> argparse.Namespace:
                         help="Output options JSON")
     parser.add_argument("--service", action="append", dest="services",
                         default=None, metavar="NAME",
-                        help="Only build this service (repeatable). "
-                             "Default: all services")
+                        help="Only consider this service as a target "
+                             "(repeatable). Default: all services")
     parser.add_argument("--max-rows", type=int, default=None,
                         help="Optional cap on template rows / combinations")
+    parser.add_argument("--first-row", action="store_true",
+                        help="Only use the first template row "
+                             "(same as --max-rows 1; handy for testing)")
     return parser.parse_args()
 
 
@@ -376,7 +461,9 @@ def main() -> None:
     args = parse_args()
 
     q_headers, rows = read_template_rows(
-        args.xlsx, sheet_name=args.sheet, max_rows=args.max_rows
+        args.xlsx,
+        sheet_name=args.sheet,
+        max_rows=1 if args.first_row else args.max_rows,
     )
     if not rows:
         raise SystemExit("No combinations parsed — check the template sheet.")
@@ -388,14 +475,16 @@ def main() -> None:
         rows, services, q_headers=q_headers, only_services=args.services
     )
     if not payload:
-        raise SystemExit("No services built — check question_types.json.")
+        raise SystemExit(
+            "No service matched any template row — check the answers "
+            "against question_types.json."
+        )
 
-    total = sum(
-        1
-        for block in payload.values()
-        for key in block
-        if key.startswith("combination")
-    )
+    target_services = {
+        target["service_name"]
+        for combo in payload.values()
+        for target in combo.get("target_services", [])
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(payload, ensure_ascii=False, indent=4) + "\n",
@@ -403,7 +492,8 @@ def main() -> None:
     )
     print(
         f"Wrote     : {args.output.resolve()} "
-        f"({len(payload)} services, {total} combinations)"
+        f"({len(payload)} combinations, "
+        f"{len(target_services)} target services)"
     )
 
 
