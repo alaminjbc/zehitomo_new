@@ -30,13 +30,17 @@ The service name and question labels come from question_types.json
 (looked up by the service_url path). If a label is missing for a
 step, the sheet header (Q1, Q2, ...) is used.
 
+Output file name (default):
+    combination_creation/Output/{日本語サービス名}_{english-url-slug}.json
+    Example: エアコンクリーニング_air-conditioner-cleaner.json
+
 Usage (from repo root):
     python combination_creation/script1.py
     python combination_creation/script1.py --max-rows 5
     python combination_creation/script1.py \
         --xlsx combination_creation/Input/input_script_final.xlsx \
         --sheet combination_type_2 \
-        --output combination_creation/Output/options_script1.json
+        --output combination_creation/Output/custom_name.json
 """
 
 from __future__ import annotations
@@ -53,7 +57,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_XLSX = HERE / "Input" / "input_script_final.xlsx"
 DEFAULT_SHEET = "combination_type_2"
 DEFAULT_QUESTION_TYPES = HERE / "Input" / "question_types.json"
-DEFAULT_OUTPUT = HERE / "Output" / "options_script1.json"
+DEFAULT_OUTPUT_DIR = HERE / "Output"
 POSTAL_LABEL = "郵便番号を入力して「プロを見る」"
 
 
@@ -98,6 +102,19 @@ def service_path(url: str) -> str:
     if path and not path.startswith("/"):
         path = "/" + path
     return path.rstrip("/") or path
+
+
+def english_slug(url_path: str) -> str:
+    """Last path segment: /home/.../air-conditioner-cleaner -> air-conditioner-cleaner."""
+    slug = (url_path or "").rstrip("/").rsplit("/", 1)[-1]
+    return slug or "service"
+
+
+def default_output_path(service_name: str, url_path: str) -> Path:
+    """Output/{日本語名}_{english-slug}.json"""
+    safe_jp = re.sub(r'[\\/:*?"<>|]+', "_", service_name).strip() or "service"
+    return DEFAULT_OUTPUT_DIR / f"{safe_jp}_{english_slug(url_path)}.json"
+
 
 
 # ---------------------------------------------------------------------------
@@ -344,8 +361,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--question-types", type=Path,
                         default=DEFAULT_QUESTION_TYPES,
                         help="question_types.json (service name + labels)")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
-                        help="Output options JSON")
+    parser.add_argument("--output", type=Path, default=None,
+                        help="Output options JSON (default: "
+                             "Output/{日本語名}_{english-slug}.json)")
     parser.add_argument("--max-rows", type=int, default=None,
                         help="Optional cap on combinations")
     return parser.parse_args()
@@ -408,13 +426,14 @@ def main() -> None:
         rows=rows,
     )
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
+    output = args.output or default_output_path(service_name, url_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
         json.dumps(payload, ensure_ascii=False, indent=4) + "\n",
         encoding="utf-8",
     )
     print(
-        f"Wrote     : {args.output.resolve()} "
+        f"Wrote     : {output.resolve()} "
         f"(1 service, {len(rows)} combinations)"
     )
 
