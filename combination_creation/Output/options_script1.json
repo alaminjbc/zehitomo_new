@@ -1,648 +1,731 @@
 {
-    "combination1": {
-        "steps": [
-            {
-                "select": "戸建タイプ"
-            },
-            {
-                "select": "可能な限り早く"
-            },
-            {
-                "select": "1R/1K/1DK/1LDK"
-            },
-            {
-                "select": "駐車場あり（無料）"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "ハウスクリーニング",
-                "service_url": "/home/cleaning/other-cleaning/housecleaner"
-            },
-            {
-                "service_name": "民泊清掃",
-                "service_url": "/home/cleaning/other-cleaning/airbnb-cleaner"
-            },
-            {
-                "service_name": "空室クリーニング",
-                "service_url": "/home/cleaning/other-cleaning/vacant-room-cleaner"
-            }
-        ],
-        "postal_code": "001-0010"
-    },
-    "combination2": {
-        "steps": [
-            {
-                "select": "戸建タイプ"
-            },
-            {
-                "select": "可能な限り早く"
-            },
-            {
-                "select": "1R/1K/1DK/1LDK"
-            },
-            {
-                "select": "駐車場あり（無料）"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "ハウスクリーニング",
-                "service_url": "/home/cleaning/other-cleaning/housecleaner"
-            },
-            {
-                "service_name": "民泊清掃",
-                "service_url": "/home/cleaning/other-cleaning/airbnb-cleaner"
-            },
-            {
-                "service_name": "空室クリーニング",
-                "service_url": "/home/cleaning/other-cleaning/vacant-room-cleaner"
-            }
-        ],
-        "postal_code": "001-0011"
-    },
-    "combination3": {
-        "steps": [
-            {
-                "select": "集合住宅 （マンション・アパート）"
-            },
-            {
-                "select": "可能な限り早く"
-            },
-            {
-                "select": "1R/1K/1DK/1LDK"
-            },
-            {
-                "select": "駐車場あり（無料）"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "ハウスクリーニング",
-                "service_url": "/home/cleaning/other-cleaning/housecleaner"
-            },
-            {
-                "service_name": "民泊清掃",
-                "service_url": "/home/cleaning/other-cleaning/airbnb-cleaner"
-            },
-            {
-                "service_name": "空室クリーニング",
-                "service_url": "/home/cleaning/other-cleaning/vacant-room-cleaner"
-            }
-        ],
-        "postal_code": "001-0012"
-    },
-    "combination4": {
-        "steps": [
-            {
-                "select": "戸建タイプ"
-            },
-            {
-                "select": "可能な限り早く"
-            },
-            {
-                "select": "1R/1K/1DK/1LDK"
-            },
-            {
-                "select": "駐車場あり（無料）"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "ハウスクリーニング",
-                "service_url": "/home/cleaning/other-cleaning/housecleaner"
-            },
-            {
-                "service_name": "民泊清掃",
-                "service_url": "/home/cleaning/other-cleaning/airbnb-cleaner"
-            },
-            {
-                "service_name": "空室クリーニング",
-                "service_url": "/home/cleaning/other-cleaning/vacant-room-cleaner"
-            }
-        ],
-        "postal_code": "001-0013"
-    },
-    "combination5": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0014"
-    },
-    "combination6": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0015"
-    },
-    "combination7": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0016"
-    },
-    "combination8": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0017"
-    },
-    "combination9": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0018"
-    },
-    "combination10": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0019"
-    },
-    "combination11": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0020"
-    },
-    "combination12": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0021"
-    },
-    "combination13": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0022"
-    },
-    "combination14": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0023"
-    },
-    "combination15": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0024"
-    },
-    "combination16": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0025"
-    },
-    "combination17": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0026"
-    },
-    "combination18": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0027"
-    },
-    "combination19": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0028"
-    },
-    "combination20": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "001-0029"
-    },
-    "combination21": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "004-0005"
-    },
-    "combination22": {
-        "steps": [
-            {
-                "select": "その他"
-            },
-            {
-                "select": "1～5年"
-            },
-            {
-                "select": "1ヶ月以内"
-            },
-            {
-                "select": "工場/機械廃油（配管清掃無し）"
-            },
-            {
-                "select": "駐車場なし"
-            },
-            {
-                "select": "7台以上"
-            }
-        ],
-        "target_services": [
-            {
-                "service_name": "グリストラップ清掃",
-                "service_url": "/home/cleaning/kitchen-cleaning/grease-trap-cleaner"
-            }
-        ],
-        "postal_code": "004-0006"
+    "ハウスクリーニング": {
+        "service_url": "/home/cleaning/other-cleaning/housecleaner",
+        "combination1": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0010"
+                }
+            ],
+            "postal_code": "001-0010"
+        },
+        "combination2": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0011"
+                }
+            ],
+            "postal_code": "001-0011"
+        },
+        "combination3": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0012"
+                }
+            ],
+            "postal_code": "001-0012"
+        },
+        "combination4": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "2台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0013"
+                }
+            ],
+            "postal_code": "001-0013"
+        },
+        "combination5": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "2台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0014"
+                }
+            ],
+            "postal_code": "001-0014"
+        },
+        "combination6": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "2台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0015"
+                }
+            ],
+            "postal_code": "001-0015"
+        },
+        "combination7": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0016"
+                }
+            ],
+            "postal_code": "001-0016"
+        },
+        "combination8": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0017"
+                }
+            ],
+            "postal_code": "001-0017"
+        },
+        "combination9": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0018"
+                }
+            ],
+            "postal_code": "001-0018"
+        },
+        "combination10": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0019"
+                }
+            ],
+            "postal_code": "001-0019"
+        },
+        "combination11": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0020"
+                }
+            ],
+            "postal_code": "001-0020"
+        },
+        "combination12": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0021"
+                }
+            ],
+            "postal_code": "001-0021"
+        },
+        "combination13": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0022"
+                }
+            ],
+            "postal_code": "001-0022"
+        },
+        "combination14": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0023"
+                }
+            ],
+            "postal_code": "001-0023"
+        },
+        "combination15": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0024"
+                }
+            ],
+            "postal_code": "001-0024"
+        },
+        "combination16": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0025"
+                }
+            ],
+            "postal_code": "001-0025"
+        },
+        "combination17": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0026"
+                }
+            ],
+            "postal_code": "001-0026"
+        },
+        "combination18": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0027"
+                }
+            ],
+            "postal_code": "001-0027"
+        },
+        "combination19": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0028"
+                }
+            ],
+            "postal_code": "001-0028"
+        },
+        "combination20": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "001-0029"
+                }
+            ],
+            "postal_code": "001-0029"
+        },
+        "combination21": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "004-0005"
+                }
+            ],
+            "postal_code": "004-0005"
+        },
+        "combination22": {
+            "steps": [
+                {
+                    "label": "どちらでハウスクリーニングをご希望ですか？",
+                    "select": "戸建タイプ"
+                },
+                {
+                    "label": "いつ頃実施したいですか？",
+                    "select": "可能な限り早く"
+                },
+                {
+                    "label": "間取りを教えてください",
+                    "select": "家庭用"
+                },
+                {
+                    "label": "駐車スペースはございますか？",
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "label": "Q5",
+                    "select": "1台"
+                },
+                {
+                    "label": "Q6",
+                    "select": "いない"
+                },
+                {
+                    "label": "郵便番号を入力して「プロを見る」",
+                    "select": "004-0006"
+                }
+            ],
+            "postal_code": "004-0006"
+        }
     }
 }
