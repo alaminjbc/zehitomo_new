@@ -1,26 +1,6 @@
 {
   "cooldown_days": 3,
   "profiles": {
-    "azimon": {
-      "status": "inactive",
-      "last_success_at": "2026-12-01T09:47:14.511653+00:00",
-      "last_captcha_at": "2026-11-23T08:01:45.875019+00:00",
-      "last_service": "民泊清掃",
-      "last_combination": "combination5"
-    },
-    "alamin": {
-      "status": "active",
-      "last_success_at": "2026-11-24T11:23:56.700049+00:00",
-      "last_service": "民泊清掃",
-      "last_combination": "combination1"
-    },
-    "tasnia": {
-      "status": "active",
-      "last_success_at": "2026-12-07T03:27:23.416554+00:00"
-    },
-    "mustakim": {
-      "status": "active",
-      "last_success_at": "2026-11-24T11:17:00.243247+00:00"
-    }
+
   }
 }
