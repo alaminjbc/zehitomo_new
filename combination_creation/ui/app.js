@@ -119,7 +119,7 @@ function renderDashboard(data) {
   runsBody.replaceChildren();
   const runs = data.runs || [];
   if (!runs.length) {
-    emptyRow(runsBody, 8, "No finished combinations in output.json yet");
+    emptyRow(runsBody, 7, "No finished combinations in output.json yet");
     return;
   }
   for (const run of runs) {
@@ -130,7 +130,6 @@ function renderDashboard(data) {
     tr.append(cell(run.combination));
     tr.append(cell(run.postal_code));
     tr.append(cell(String(run.contractors || 0)));
-    tr.append(cell((run.locations || []).join(" · "), true));
     tr.append(cell(formatMoney(run.cost_usd)));
     runsBody.append(tr);
   }
