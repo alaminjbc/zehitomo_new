@@ -31,6 +31,7 @@ from app.services.debug_capture import (
     save_browser_screenshot,
     set_capture_context,
 )
+from app.services.done import already_scraped, save_key
 from app.services.options import (
     absolute_service_url,
     answers_from_steps,
@@ -348,10 +349,19 @@ async def run(
     combinations_done = load_combinations_done(output, service_name)
     if not rerun and combinations_done:
         before = len(selected)
-        selected = [(k, v) for k, v in selected if k not in combinations_done]
+        selected = [
+            (k, v)
+            for k, v in selected
+            if not already_scraped(
+                combinations_done, k, str(v.get("postal_code") or "")
+            )
+        ]
         skipped = before - len(selected)
         if skipped:
-            print(f"Skipping {skipped} combination(s) already in {output.name}")
+            print(
+                f"Skipping {skipped} combination(s) already in {output.name} "
+                "(same service, combination, and postal code)"
+            )
 
     if not selected:
         print(f"Nothing left to scrape for '{service_name}' → {output.resolve()}")
@@ -429,9 +439,11 @@ async def run(
 
         data = result.model_dump(mode="json", exclude_none=True)
         finished_at = datetime.now(timezone.utc).isoformat()
-        combinations_done[combo_id] = {
+        postal = str(combo.get("postal_code") or data.get("postal_code") or "")
+        combinations_done[save_key(combinations_done, combo_id, postal)] = {
+            "combination_id": combo_id,
             "steps": combo.get("steps") or [],
-            "postal_code": combo.get("postal_code", data.get("postal_code", "")),
+            "postal_code": postal,
             "finished_at": finished_at,
             "profile": profile,
             "extracted_contractors": data["contractors"],

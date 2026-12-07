@@ -11,7 +11,8 @@
     <h1>Zehitomo run</h1>
     <p class="lead">
       Build the options JSON, then start the scraper. The page shows which
-      account and combination are running, plus each profile's status.
+      account is running, each profile's status, and finished results from
+      output.json.
     </p>
 
     <form id="form">
@@ -47,6 +48,48 @@
             </tr>
           </thead>
           <tbody id="profile-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <h2>Results</h2>
+      <p class="hint" id="dashboard-note">Waiting for output.json…</p>
+      <div class="stats" id="stats"></div>
+
+      <h3>By account</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Combinations</th>
+              <th>Contractors</th>
+              <th>Postal codes</th>
+              <th>Last finished</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody id="by-profile"></tbody>
+        </table>
+      </div>
+
+      <h3>Finished combinations</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Finished</th>
+              <th>Account</th>
+              <th>Service</th>
+              <th>Combination</th>
+              <th>Postal</th>
+              <th>Contractors</th>
+              <th>Locations</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody id="runs"></tbody>
         </table>
       </div>
     </section>

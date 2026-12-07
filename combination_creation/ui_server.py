@@ -15,13 +15,19 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import threading
 import time
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app.services.done import combination_id_of  # noqa: E402
 UI_DIR = Path(__file__).resolve().parent / "ui"
 UPLOAD_DIR = Path(__file__).resolve().parent / "Input" / "uploads"
 CONFIG_PATH = ROOT / "scripts" / "rotate_config.json"
@@ -113,6 +119,151 @@ def _profile_status_rows() -> tuple[int, list[dict]]:
             }
         )
     return days, rows
+
+
+def _output_file() -> Path:
+    """output.json path from rotate_config, else the repo default."""
+    rel = "output.json"
+    if CONFIG_PATH.is_file():
+        try:
+            cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cfg = None
+        if isinstance(cfg, dict) and str(cfg.get("output") or "").strip():
+            rel = str(cfg["output"]).strip()
+    path = Path(rel)
+    return path if path.is_absolute() else ROOT / path
+
+
+def _as_cost(value: object) -> float:
+    try:
+        return float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def output_dashboard() -> dict:
+    """Summary of finished combinations in output.json for the results page."""
+    path = _output_file()
+    try:
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        rel = str(path)
+    payload: dict = {
+        "file": rel,
+        "updated_at": "",
+        "ok": True,
+        "totals": {
+            "combinations": 0,
+            "contractors": 0,
+            "profiles": 0,
+            "services": 0,
+            "cost_usd": 0,
+        },
+        "by_profile": [],
+        "runs": [],
+    }
+    if not path.is_file():
+        return payload
+    try:
+        payload["updated_at"] = datetime.fromtimestamp(
+            path.stat().st_mtime, timezone.utc
+        ).isoformat()
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        payload["ok"] = False
+        return payload
+
+    services = data.get("services") if isinstance(data, dict) else None
+    if not isinstance(services, dict):
+        return payload
+
+    by_name: dict[str, dict] = {}
+    runs: list[dict] = []
+    total_cost = 0.0
+
+    for service_name, block in services.items():
+        if not isinstance(block, dict):
+            continue
+        done = block.get("combinations_done")
+        if not isinstance(done, dict):
+            continue
+        for combo_id, combo in done.items():
+            if not isinstance(combo, dict):
+                continue
+            profile = str(combo.get("profile") or block.get("last_profile") or "")
+            postal = str(combo.get("postal_code") or "")
+            combo_label = combination_id_of(str(combo_id), combo)
+            finished = str(combo.get("finished_at") or "")
+            contractors = combo.get("extracted_contractors") or []
+            if not isinstance(contractors, list):
+                contractors = []
+            locations: list[str] = []
+            for contractor in contractors:
+                if not isinstance(contractor, dict):
+                    continue
+                location = str(contractor.get("location") or "").strip()
+                if location and location not in locations:
+                    locations.append(location)
+            cost = 0.0
+            llm = combo.get("llm_cost")
+            if isinstance(llm, dict):
+                cost = _as_cost(llm.get("cost_usd"))
+            total_cost += cost
+            runs.append(
+                {
+                    "service": str(service_name),
+                    "combination": combo_label,
+                    "profile": profile,
+                    "postal_code": postal,
+                    "finished_at": finished,
+                    "contractors": len(contractors),
+                    "locations": locations,
+                    "cost_usd": round(cost, 5),
+                }
+            )
+            name = profile or "(unknown)"
+            bucket = by_name.setdefault(
+                name,
+                {
+                    "name": name,
+                    "combinations": 0,
+                    "contractors": 0,
+                    "cost_usd": 0.0,
+                    "last_finished_at": "",
+                    "services": [],
+                    "postal_codes": [],
+                },
+            )
+            bucket["combinations"] += 1
+            bucket["contractors"] += len(contractors)
+            bucket["cost_usd"] += cost
+            if finished > bucket["last_finished_at"]:
+                bucket["last_finished_at"] = finished
+            service = str(service_name)
+            if service not in bucket["services"]:
+                bucket["services"].append(service)
+            if postal and postal not in bucket["postal_codes"]:
+                bucket["postal_codes"].append(postal)
+
+    runs.sort(key=lambda row: row["finished_at"], reverse=True)
+    profiles = sorted(
+        by_name.values(),
+        key=lambda row: (-row["combinations"], row["name"]),
+    )
+    for row in profiles:
+        row["cost_usd"] = round(row["cost_usd"], 5)
+
+    payload["by_profile"] = profiles
+    payload["runs"] = runs
+    payload["totals"] = {
+        "combinations": len(runs),
+        "contractors": sum(row["contractors"] for row in runs),
+        "profiles": len(profiles),
+        "services": len({row["service"] for row in runs}),
+        "cost_usd": round(total_cost, 5),
+    }
+    return payload
 
 
 def _current_run() -> dict[str, str]:
@@ -351,6 +502,10 @@ class Handler(BaseHTTPRequestHandler):
                     "profiles": profiles,
                 },
             )
+            return
+
+        if path == "/api/dashboard":
+            self._json(200, output_dashboard())
             return
 
         if path in ("/", "/index.html"):

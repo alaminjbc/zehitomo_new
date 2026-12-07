@@ -19,13 +19,14 @@ body {
 }
 
 main {
-  max-width: 52rem;
+  max-width: 76rem;
   margin: 2.5rem auto;
   padding: 0 1.25rem 3rem;
 }
 
 h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
 h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
 
 .lead { color: var(--muted); margin-top: 0; }
 
@@ -108,12 +109,40 @@ dd { margin: 0; word-break: break-all; }
   font-weight: 650;
 }
 
-#now, #profiles {
+#now, #profiles, #dashboard {
   margin-top: 1.4rem;
   padding: 1rem;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+td.wrap {
+  white-space: normal;
+  min-width: 14rem;
 }
 
 #now-line { margin: 0; font-weight: 650; }

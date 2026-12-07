@@ -186,6 +186,8 @@ import json
 import os
 from pathlib import Path
 
+from app.services.done import already_scraped
+
 options_path = Path(os.environ["OPTIONS_FILE"])
 service = os.environ["SERVICE_NAME"]
 output_path = Path(os.environ["OUTPUT_FILE"])
@@ -199,20 +201,24 @@ combos = [
     if key.startswith("combination") and isinstance(value, dict)
 ]
 
-done = set()
+done = {}
 if output_path.exists() and output_path.stat().st_size:
     data = json.loads(output_path.read_text(encoding="utf-8"))
     # New multi-service shape: services.<name>.combinations_done
     services = data.get("services")
     if isinstance(services, dict) and service in services:
         block = services.get(service) or {}
-        done = set((block.get("combinations_done") or {}).keys())
+        raw = block.get("combinations_done") or {}
+        done = raw if isinstance(raw, dict) else {}
     # Legacy single-service shape
     elif data.get("service") == service:
-        done = set((data.get("combinations_done") or {}).keys())
+        raw = data.get("combinations_done") or {}
+        done = raw if isinstance(raw, dict) else {}
 
 for key in combos:
-    if key not in done:
+    postal = str((options[service][key] or {}).get("postal_code") or "")
+    # Pending when this service + combination number + postal is not saved yet.
+    if not already_scraped(done, key, postal):
         print(key)
 PY
 }

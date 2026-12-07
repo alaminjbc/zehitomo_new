@@ -9,6 +9,10 @@ const errorBox = document.getElementById("error");
 const nowLine = document.getElementById("now-line");
 const cooldownNote = document.getElementById("cooldown-note");
 const profileRows = document.getElementById("profile-rows");
+const dashboardNote = document.getElementById("dashboard-note");
+const stats = document.getElementById("stats");
+const byProfile = document.getElementById("by-profile");
+const runsBody = document.getElementById("runs");
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files && fileInput.files[0];
@@ -37,10 +41,99 @@ function fillSummary(rows) {
   result.hidden = false;
 }
 
-function cell(text) {
+function cell(text, wrap) {
   const td = document.createElement("td");
   td.textContent = text || "—";
+  if (wrap) td.className = "wrap";
   return td;
+}
+
+function formatTime(iso) {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString();
+}
+
+function formatMoney(value) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount) || amount === 0) return "—";
+  return "$" + amount.toFixed(4);
+}
+
+function emptyRow(body, columns, message) {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = columns;
+  td.textContent = message;
+  tr.append(td);
+  body.append(tr);
+}
+
+function renderDashboard(data) {
+  if (!data || data.ok === false) {
+    dashboardNote.textContent = "output.json is being written. Showing the last good snapshot.";
+    return;
+  }
+  const totals = data.totals || {};
+  const updated = data.updated_at ? formatTime(data.updated_at) : "not yet";
+  dashboardNote.textContent =
+    (data.file || "output.json") + " · updated " + updated + " · refreshes every 2 seconds";
+
+  const cards = [
+    [String(totals.combinations || 0), "Combinations"],
+    [String(totals.contractors || 0), "Contractors"],
+    [String(totals.profiles || 0), "Accounts"],
+    [String(totals.services || 0), "Services"],
+    [formatMoney(totals.cost_usd), "LLM cost"],
+  ];
+  stats.replaceChildren();
+  for (const [value, label] of cards) {
+    const box = document.createElement("div");
+    box.className = "stat";
+    const strong = document.createElement("b");
+    strong.textContent = value;
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    box.append(strong, caption);
+    stats.append(box);
+  }
+
+  byProfile.replaceChildren();
+  const profiles = data.by_profile || [];
+  if (!profiles.length) {
+    emptyRow(byProfile, 6, "No finished combinations in output.json yet");
+  } else {
+    for (const profile of profiles) {
+      const tr = document.createElement("tr");
+      tr.append(cell(profile.name));
+      tr.append(cell(String(profile.combinations || 0)));
+      tr.append(cell(String(profile.contractors || 0)));
+      tr.append(cell((profile.postal_codes || []).join(", "), true));
+      tr.append(cell(formatTime(profile.last_finished_at)));
+      tr.append(cell(formatMoney(profile.cost_usd)));
+      byProfile.append(tr);
+    }
+  }
+
+  runsBody.replaceChildren();
+  const runs = data.runs || [];
+  if (!runs.length) {
+    emptyRow(runsBody, 8, "No finished combinations in output.json yet");
+    return;
+  }
+  for (const run of runs) {
+    const tr = document.createElement("tr");
+    tr.append(cell(formatTime(run.finished_at)));
+    tr.append(cell(run.profile));
+    tr.append(cell(run.service));
+    tr.append(cell(run.combination));
+    tr.append(cell(run.postal_code));
+    tr.append(cell(String(run.contractors || 0)));
+    tr.append(cell((run.locations || []).join(" · "), true));
+    tr.append(cell(formatMoney(run.cost_usd)));
+    runsBody.append(tr);
+  }
 }
 
 function renderNow(data) {
@@ -94,11 +187,18 @@ function renderProfiles(data) {
 
 async function pollStatus() {
   try {
-    const response = await fetch("/api/status");
-    if (!response.ok) return;
-    const data = await response.json();
-    renderNow(data);
-    renderProfiles(data);
+    const [statusResponse, dashboardResponse] = await Promise.all([
+      fetch("/api/status"),
+      fetch("/api/dashboard"),
+    ]);
+    if (statusResponse.ok) {
+      const data = await statusResponse.json();
+      renderNow(data);
+      renderProfiles(data);
+    }
+    if (dashboardResponse.ok) {
+      renderDashboard(await dashboardResponse.json());
+    }
   } catch (_err) {
     /* keep the last values if the page is briefly unreachable */
   }
