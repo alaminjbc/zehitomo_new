@@ -10,15 +10,15 @@ Sheet format (boss):
     Row 3+: answer values for Q1..Qn, blank = same as previous row
             (fill-forward), plus a location id.
 
-Output (same shape as combination_creation/options.json):
+Output (select-only steps; no question labels):
     {
       "サービス名": {
         "service_url": "/home/...",
         "combination1": {
           "steps": [
-            {"label": "...", "select": "..."},
+            {"select": "..."},
             ...
-            {"label": "郵便番号を入力して「プロを見る」", "select": "001-0010"}
+            {"select": "001-0010"}
           ],
           "postal_code": "001-0010"
         },
@@ -26,9 +26,9 @@ Output (same shape as combination_creation/options.json):
       }
     }
 
-The service name and question labels come from question_types.json
-(looked up by the service_url path). If a label is missing for a
-step, the sheet header (Q1, Q2, ...) is used.
+The service name comes from question_types.json (looked up by the
+service_url path). Steps store answer text only — the scraper matches
+options on screen in order.
 
 Output file name (default):
     combination_creation/Output/{日本語サービス名}_{english-url-slug}.json
@@ -59,7 +59,6 @@ DEFAULT_XLSX = HERE / "Input" / "input_script_final.xlsx"
 DEFAULT_SHEET = "combination_type_2"
 DEFAULT_QUESTION_TYPES = HERE / "Input" / "question_types" / "question_types.json"
 DEFAULT_OUTPUT_DIR = HERE / "Output"
-POSTAL_LABEL = "郵便番号を入力して「プロを見る」"
 
 
 # ---------------------------------------------------------------------------
@@ -318,24 +317,14 @@ def build_options(
     *,
     service_name: str,
     service_url: str,
-    q_headers: list[str],
-    labels: list[str],
     rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """One service → options.json shape."""
+    """One service → options.json shape (select values only, no labels)."""
     service: dict[str, Any] = {"service_url": service_url}
 
     for count, row in enumerate(rows, start=1):
-        steps = []
-        for i, answer in enumerate(row["answers"]):
-            if i < len(labels) and labels[i]:
-                label = labels[i]
-            elif i < len(q_headers):
-                label = q_headers[i]
-            else:
-                label = f"Q{i + 1}"
-            steps.append({"label": label, "select": answer})
-        steps.append({"label": POSTAL_LABEL, "select": row["postal_code"]})
+        steps = [{"select": answer} for answer in row["answers"]]
+        steps.append({"select": row["postal_code"]})
         service[f"combination{count}"] = {
             "steps": steps,
             "postal_code": row["postal_code"],
@@ -426,15 +415,12 @@ def generate_options_file(
     if labels and len(labels) != len(q_headers):
         print(
             f"  ! question_types has {len(labels)} questions, "
-            f"sheet has {len(q_headers)} — falling back to Q headers "
-            "where labels run out"
+            f"sheet has {len(q_headers)} Q columns"
         )
 
     payload = build_options(
         service_name=service_name,
         service_url=url_path,
-        q_headers=q_headers,
-        labels=labels,
         rows=rows,
     )
     out = output or default_output_path(service_name, url_path)
