@@ -24,6 +24,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = ROOT / "combination_creation" / "Output"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -292,6 +293,80 @@ def _current_run() -> dict[str, str]:
     }
 
 
+def _current_options_rel() -> str:
+    if not CONFIG_PATH.is_file():
+        return ""
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    if not isinstance(cfg, dict):
+        return ""
+    return str(cfg.get("options") or "").strip()
+
+
+def list_option_files() -> list[dict]:
+    """JSON files in combination_creation/Output, newest first."""
+    current = _current_options_rel()
+    if not OUTPUT_DIR.is_dir():
+        return []
+    rows: list[dict] = []
+    for path in OUTPUT_DIR.glob("*.json"):
+        if not path.is_file():
+            continue
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+        updated = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+        rows.append(
+            {
+                "name": path.name,
+                "path": rel,
+                "updated_at": updated,
+                "current": rel == current,
+            }
+        )
+    rows.sort(key=lambda row: row["updated_at"], reverse=True)
+    return rows
+
+
+def _option_json_path(name: str) -> Path:
+    safe = Path(name).name
+    if safe != name or not safe.lower().endswith(".json"):
+        raise ValueError("Choose a .json file in the Output folder")
+    path = (OUTPUT_DIR / safe).resolve()
+    if path.parent != OUTPUT_DIR.resolve() or not path.is_file():
+        raise ValueError(f"File not found: {safe}")
+    return path
+
+
+def delete_option_file(name: str) -> dict:
+    """Delete one options JSON. Clear rotate_config if it pointed at that file."""
+    path = _option_json_path(name)
+    rel = path.relative_to(ROOT.resolve()).as_posix()
+    if _scrape_running() and rel == _current_options_rel():
+        raise RuntimeError("This file is in use by the running scraper.")
+    path.unlink()
+    cleared = False
+    if rel == _current_options_rel():
+        update_rotate_config("", "", CONFIG_PATH)
+        cleared = True
+    return {"deleted": rel, "config_cleared": cleared}
+
+
+def _keep_only_option_file(keep: Path) -> list[str]:
+    """Leave only the options JSON just written."""
+    removed: list[str] = []
+    keep_resolved = keep.resolve()
+    if not OUTPUT_DIR.is_dir():
+        return removed
+    for path in OUTPUT_DIR.glob("*.json"):
+        if not path.is_file() or path.resolve() == keep_resolved:
+            continue
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+        path.unlink()
+        removed.append(rel)
+    return removed
+
+
 def update_rotate_config(service: str, options_rel: str, config_path: Path) -> None:
     data = json.loads(config_path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -391,12 +466,17 @@ def create_combinations(
     *,
     config_path: Path = CONFIG_PATH,
 ) -> dict:
-    """Write the options JSON and set service + options in rotate_config."""
+    """Write the options JSON, keep only that file, and set rotate_config."""
     script1 = _load_script1()
     with _lock:
+        if _scrape_running():
+            raise RuntimeError(
+                "A scrape is running. Wait for it to finish before creating a new options file."
+            )
         result = script1.generate_options_file(upload_path)
         output: Path = result["output"]
         options_rel = output.resolve().relative_to(ROOT.resolve()).as_posix()
+        removed = _keep_only_option_file(output)
         update_rotate_config(result["service_name"], options_rel, config_path)
         return {
             "service": result["service_name"],
@@ -404,6 +484,7 @@ def create_combinations(
             "options": options_rel,
             "combinations": result["combinations"],
             "config_updated": True,
+            "removed": removed,
         }
 
 
@@ -505,6 +586,7 @@ class Handler(BaseHTTPRequestHandler):
                     "current": current,
                     "cooldown_days": days,
                     "profiles": profiles,
+                    "options_files": list_option_files(),
                 },
             )
             return
@@ -540,6 +622,13 @@ class Handler(BaseHTTPRequestHandler):
                 filename, data = parts["file"]
                 saved = _save_upload(filename or "upload.xlsx", data)
                 payload = create_combinations(saved)
+            elif path == "/api/options/delete":
+                length = int(self.headers.get("Content-Length", "0") or "0")
+                raw = self.rfile.read(length) if length else b"{}"
+                body = json.loads(raw.decode("utf-8") or "{}")
+                if not isinstance(body, dict):
+                    raise ValueError("Expected a JSON object")
+                payload = delete_option_file(str(body.get("name") or ""))
             elif path == "/api/scrape":
                 length = int(self.headers.get("Content-Length", "0") or "0")
                 if length:

@@ -13,6 +13,7 @@ const dashboardNote = document.getElementById("dashboard-note");
 const stats = document.getElementById("stats");
 const byProfile = document.getElementById("by-profile");
 const runsBody = document.getElementById("runs");
+const optionsRows = document.getElementById("options-rows");
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files && fileInput.files[0];
@@ -135,6 +136,62 @@ function renderDashboard(data) {
   }
 }
 
+function renderOptionFiles(data) {
+  optionsRows.replaceChildren();
+  const files = data.options_files || [];
+  if (!files.length) {
+    emptyRow(optionsRows, 3, "No options JSON yet");
+    return;
+  }
+  for (const file of files) {
+    const tr = document.createElement("tr");
+    const nameCell = document.createElement("td");
+    nameCell.textContent = file.name || "—";
+    if (file.current) {
+      const badge = document.createElement("span");
+      badge.className = "badge active";
+      badge.textContent = "current";
+      badge.style.marginLeft = "0.45rem";
+      nameCell.append(badge);
+    }
+    tr.append(nameCell);
+    tr.append(cell(formatTime(file.updated_at)));
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "danger";
+    button.textContent = "Delete";
+    button.addEventListener("click", () => deleteOptionFile(file.name));
+    action.append(button);
+    tr.append(action);
+    optionsRows.append(tr);
+  }
+}
+
+async function deleteOptionFile(name) {
+  if (!name) return;
+  if (!window.confirm("Delete " + name + "?")) return;
+  showError("");
+  try {
+    const response = await fetch("/api/options/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      showError(data.error || "Could not delete the file");
+      return;
+    }
+    fillSummary([
+      ["Deleted", data.deleted || name],
+      ["rotate_config", data.config_cleared ? "service and options cleared" : "unchanged"],
+    ]);
+  } catch (err) {
+    showError(err && err.message ? err.message : "Could not delete the file");
+  }
+}
+
 function renderNow(data) {
   const current = data.current || {};
   if (!data.running) {
@@ -194,6 +251,7 @@ async function pollStatus() {
       const data = await statusResponse.json();
       renderNow(data);
       renderProfiles(data);
+      renderOptionFiles(data);
     }
     if (dashboardResponse.ok) {
       renderDashboard(await dashboardResponse.json());
@@ -228,6 +286,7 @@ form.addEventListener("submit", async (event) => {
       ["Options JSON", data.options],
       ["Combinations", String(data.combinations)],
       ["rotate_config", "service and options updated"],
+      ["Removed", (data.removed || []).join(", ") || "none"],
     ]);
   } catch (err) {
     showError(err && err.message ? err.message : "Could not create combinations");

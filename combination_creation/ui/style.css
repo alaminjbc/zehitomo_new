@@ -90,6 +90,14 @@ button.secondary {
   border: 1.5px solid var(--accent);
 }
 
+button.danger {
+  background: #fff;
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
 button:disabled { opacity: 0.55; cursor: wait; }
 
 #result {
@@ -109,7 +117,7 @@ dd { margin: 0; word-break: break-all; }
   font-weight: 650;
 }
 
-#now, #profiles, #dashboard {
+#now, #profiles, #dashboard, #options-files {
   margin-top: 1.4rem;
   padding: 1rem;
   background: #fff;
