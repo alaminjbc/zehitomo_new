@@ -1,0 +1,83 @@
+{
+  "options_file": "combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json",
+  "services": {
+    "エアコンクリーニング": {
+      "service_url": "https://www.zehitomo.com/home/cleaning/electronics-cleaning/air-conditioner-cleaner",
+      "last_profile": "tasnia",
+      "combinations_done": {
+        "combination1": {
+          "steps": [
+            {
+              "label": "どちらでエアコンクリーニングをご希望ですか？",
+              "select": "戸建タイプ"
+            },
+            {
+              "label": "いつ頃実施したいですか？",
+              "select": "可能な限り早く"
+            },
+            {
+              "label": "掃除するエアコンの種類は何ですか？",
+              "select": "家庭用"
+            },
+            {
+              "label": "駐車スペースはございますか？",
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "label": "エアコンは何台クリーニングしますか？",
+              "select": "1台"
+            },
+            {
+              "label": "ペットはいますか？",
+              "select": "いない"
+            },
+            {
+              "label": "郵便番号を入力して「プロを見る」",
+              "select": "001-0010"
+            }
+          ],
+          "postal_code": "001-0010",
+          "finished_at": "2026-12-07T03:27:23.413176+00:00",
+          "profile": "tasnia",
+          "extracted_contractors": [
+            {
+              "contractor_name": "合同会社CtoTSさん",
+              "location": "北海道札幌市-中央区南五条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "札幌クリーンエージェント株式会社さん",
+              "location": "北海道札幌市-北区拓北　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "THSさん",
+              "location": "北海道札幌市-中央区南十三条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 37,
+            "prompt_tokens": 496181,
+            "completion_tokens": 34910,
+            "total_tokens": 531091,
+            "llm_calls": 38,
+            "cost_usd": 0.26174,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007074
+          }
+        }
+      }
+    }
+  }
+}

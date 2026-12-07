@@ -57,7 +57,7 @@ HERE = Path(__file__).resolve().parent
 
 DEFAULT_XLSX = HERE / "Input" / "input_script_final.xlsx"
 DEFAULT_SHEET = "combination_type_2"
-DEFAULT_QUESTION_TYPES = HERE / "Input" / "question_types.json"
+DEFAULT_QUESTION_TYPES = HERE / "Input" / "question_types" / "question_types.json"
 DEFAULT_OUTPUT_DIR = HERE / "Output"
 POSTAL_LABEL = "郵便番号を入力して「プロを見る」"
 
