@@ -3,8 +3,8 @@
   "profiles": [
     "tasnia"
   ],
-  "service": "",
-  "options": "",
+  "service": "エアコンクリーニング",
+  "options": "combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json",
   "output": "output.json",
   "sheet": "zehitomo_main.csv",
   "profile_status": "scripts/profile_status.json",
