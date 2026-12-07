@@ -469,6 +469,11 @@ def _parse_multipart(body: bytes, content_type: str) -> dict[str, tuple[str, byt
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:
+        path = urlparse(self.path).path
+        code = str(args[1]) if len(args) > 1 else ""
+        # The page polls these every 2s; keep the terminal for real actions.
+        if path in {"/api/status", "/api/dashboard"} and code == "200":
+            return
         print(f"[ui] {self.address_string()} {fmt % args}")
 
     def _send(self, code: int, body: bytes, content_type: str) -> None:
