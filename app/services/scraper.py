@@ -41,6 +41,7 @@ from app.services.options import (
 from app.services.drive import sync_scrape_artifacts
 from app.services.llm_cost import format_run_cost, run_cost_dict, summarize_run_cost
 from app.services.profile_status import mark_captcha, mark_success
+from app.services.proxy import start_local_proxy
 from app.services.prompt import build_task
 from app.services.sheet import append_contractors
 from app.services.tools import build_tools
@@ -201,6 +202,10 @@ async def scrape_one(
     # keep_alive=False so the process can exit after each combination.
     # With True, browser-use leaves CDP/thread-pool work hanging after
     # "Done." and rotate scripts look stuck until Ctrl+C.
+    local_proxy = start_local_proxy()
+    chrome_args = ["--start-maximized", *linux_chrome_args()]
+    if local_proxy is not None:
+        chrome_args.extend(local_proxy.chrome_args)
     browser = Browser(
         executable_path=str(chrome),
         user_data_dir=str(path),
@@ -212,7 +217,7 @@ async def scrape_one(
             "--disable-focus-on-load",
         ],
         # Linux/Docker: same --password-store as login_profile.py (+ root sandbox fix).
-        args=["--start-maximized", *linux_chrome_args()],
+        args=chrome_args,
     )
     agent = Agent(
         task=build_task(
@@ -286,6 +291,8 @@ async def scrape_one(
         raise
     finally:
         clear_capture_context()
+        if local_proxy is not None:
+            local_proxy.close()
         await browser.kill()
 
 

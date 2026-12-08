@@ -66,7 +66,7 @@ def find_google_chrome() -> Path | None:
     return None
 
 
-def launch_chrome(user_data_dir: Path, url: str) -> None:
+def launch_chrome(user_data_dir: Path, url: str, proxy_args: list[str] | None = None) -> None:
     chrome = find_google_chrome()
     if chrome is None:
         raise FileNotFoundError(
@@ -79,7 +79,7 @@ def launch_chrome(user_data_dir: Path, url: str) -> None:
     # No remote debugging or automation flags — required for Google sign-in.
     # On Linux/Docker add --password-store=basic (must match the scraper) and
     # --no-sandbox when running as root.
-    extra = linux_chrome_args()
+    extra = [*linux_chrome_args(), *(proxy_args or [])]
     if extra:
         print(f"Linux Chrome flags: {' '.join(extra)}")
     log_path = user_data_dir.parent / f"{user_data_dir.name}.chrome.log"
@@ -123,33 +123,44 @@ async def login(name: str) -> None:
     path = profile_path(name)
     path.mkdir(parents=True, exist_ok=True)
 
+    from app.services.proxy import start_local_proxy
+
     print(f"Profile name : {name}")
     print(f"Profile dir  : {path.resolve()}")
+    local_proxy = start_local_proxy()
     print("Opening Google Chrome (normal browser, not automation)...\n")
 
-    launch_chrome(path, START_URL)
-
-    print(f"Loaded in Chrome: {START_URL}")
-    print("=" * 60)
-    print("1. Click 「ログイン」 in the Chrome window")
-    print("2. Sign in with Google / email (should NOT show 'not secure' now)")
-    print("3. Confirm you are logged in on Zehitomo")
-    print("4. Quit Chrome completely (macOS: Cmd+Q)")
-    print("5. Return here and press ENTER once")
-    print("=" * 60)
-    await wait_for_enter("\nPress ENTER after you quit Chrome: ")
-    print(f"Profile saved under {path.resolve()}")
     try:
-        from app.services.browser import trim_profile_logged
+        launch_chrome(
+            path,
+            START_URL,
+            local_proxy.chrome_args if local_proxy else None,
+        )
 
-        trim_profile_logged(path)
-    except Exception as e:
-        print(f"[trim] skipped: {type(e).__name__}: {e}")
-    print(f"Next: python -m app.main {name} --service <service> --limit 1")
-    print(
-        "\nImportant: Always quit Chrome before python -m app.main "
-        "(same profile folder cannot be open in two browsers)."
-    )
+        print(f"Loaded in Chrome: {START_URL}")
+        print("=" * 60)
+        print("1. Click 「ログイン」 in the Chrome window")
+        print("2. Sign in with Google / email (should NOT show 'not secure' now)")
+        print("3. Confirm you are logged in on Zehitomo")
+        print("4. Quit Chrome completely (macOS: Cmd+Q)")
+        print("5. Return here and press ENTER once")
+        print("=" * 60)
+        await wait_for_enter("\nPress ENTER after you quit Chrome: ")
+        print(f"Profile saved under {path.resolve()}")
+        try:
+            from app.services.browser import trim_profile_logged
+
+            trim_profile_logged(path)
+        except Exception as e:
+            print(f"[trim] skipped: {type(e).__name__}: {e}")
+        print(f"Next: python -m app.main {name} --service <service> --limit 1")
+        print(
+            "\nImportant: Always quit Chrome before python -m app.main "
+            "(same profile folder cannot be open in two browsers)."
+        )
+    finally:
+        if local_proxy is not None:
+            local_proxy.close()
 
 
 def main() -> None:
