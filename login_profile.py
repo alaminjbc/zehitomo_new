@@ -15,6 +15,7 @@ Later use the same name with: python -m app.main <name>
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 import shutil
 import subprocess
@@ -74,14 +75,22 @@ def launch_chrome(user_data_dir: Path, url: str, proxy_args: list[str] | None = 
             "Playwright/Chromium cannot be used for Google login (Google blocks it)."
         )
 
-    from app.services.browser import linux_chrome_args
+    from app.services.browser import (
+        JAPAN_CHROME_ARGS,
+        apply_japan_locale,
+        linux_chrome_args,
+        set_japan_chrome_language,
+    )
 
     # No remote debugging or automation flags — required for Google sign-in.
     # On Linux/Docker add --password-store=basic (must match the scraper) and
     # --no-sandbox when running as root.
-    extra = [*linux_chrome_args(), *(proxy_args or [])]
+    apply_japan_locale()
+    set_japan_chrome_language(user_data_dir)
+    print("Locale   : Asia/Tokyo, Chrome ja-JP")
+    extra = [*linux_chrome_args(), *JAPAN_CHROME_ARGS, *(proxy_args or [])]
     if extra:
-        print(f"Linux Chrome flags: {' '.join(extra)}")
+        print(f"Chrome flags: {' '.join(extra)}")
     log_path = user_data_dir.parent / f"{user_data_dir.name}.chrome.log"
     log = log_path.open("w")
     proc = subprocess.Popen(
@@ -96,6 +105,7 @@ def launch_chrome(user_data_dir: Path, url: str, proxy_args: list[str] | None = 
         stdout=log,
         stderr=subprocess.STDOUT,
         start_new_session=True,
+        env=os.environ.copy(),
     )
     # Surface an immediate crash (no display, sandbox error) instead of
     # leaving the user staring at a window that never opens.

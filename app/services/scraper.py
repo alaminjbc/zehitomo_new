@@ -20,10 +20,13 @@ from app.config import (
 )
 from app.models import ScrapingResult
 from app.services.browser import (
+    JAPAN_CHROME_ARGS,
+    apply_japan_locale,
     clear_stale_profile_locks,
     find_google_chrome,
     linux_chrome_args,
     profile_path,
+    set_japan_chrome_language,
     trim_profile_logged,
 )
 from app.services.debug_capture import (
@@ -202,8 +205,11 @@ async def scrape_one(
     # keep_alive=False so the process can exit after each combination.
     # With True, browser-use leaves CDP/thread-pool work hanging after
     # "Done." and rotate scripts look stuck until Ctrl+C.
+    apply_japan_locale()
+    set_japan_chrome_language(path)
+    print("Locale   : Asia/Tokyo, Chrome ja-JP")
     local_proxy = start_local_proxy()
-    chrome_args = ["--start-maximized", *linux_chrome_args()]
+    chrome_args = ["--start-maximized", *linux_chrome_args(), *JAPAN_CHROME_ARGS]
     if local_proxy is not None:
         chrome_args.extend(local_proxy.chrome_args)
     browser = Browser(

@@ -5,7 +5,10 @@ FROM python:3.12-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DEBIAN_FRONTEND=noninteractive \
-    DISPLAY=:99
+    DISPLAY=:99 \
+    TZ=Asia/Tokyo \
+    LANG=ja_JP.UTF-8 \
+    LC_ALL=ja_JP.UTF-8
 
 # System libs for Chrome + virtual display
 # fonts-noto-cjk / ipafont: Japanese glyphs so Zehitomo UI is not □□□ (vision misreads).
@@ -17,6 +20,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       fonts-ipafont-gothic \
       fonts-ipafont-mincho \
       gnupg \
+      locales \
+      tzdata \
       libasound2 \
       libatk-bridge2.0-0 \
       libatk1.0-0 \
@@ -38,6 +43,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       xauth \
       xdg-utils \
       xvfb \
+    && sed -i 's/^# *\(ja_JP.UTF-8 UTF-8\)/\1/' /etc/locale.gen \
+    && locale-gen ja_JP.UTF-8 \
+    && ln -sfn /usr/share/zoneinfo/Asia/Tokyo /etc/localtime \
+    && echo Asia/Tokyo >/etc/timezone \
     && rm -rf /var/lib/apt/lists/*
 
 # Google Chrome (HTTPS direct .deb — more reliable than apt http://dl.google.com)

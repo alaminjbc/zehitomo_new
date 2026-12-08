@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import asyncio
 import json
+import locale
 import os
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -279,6 +281,53 @@ def find_google_chrome() -> Path | None:
         if path.is_file():
             return path
     return None
+
+
+# Shown to Zehitomo as a normal Japanese browser: language header, UI language,
+# and no WebRTC path that would reveal the VPS address behind the proxy.
+JAPAN_CHROME_ARGS = [
+    "--lang=ja-JP",
+    "--accept-lang=ja-JP,ja",
+    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+]
+
+
+def apply_japan_locale() -> None:
+    """Make this process and its Chrome children use Japan time."""
+    os.environ["TZ"] = "Asia/Tokyo"
+    if hasattr(time, "tzset"):
+        time.tzset()
+    # The image only has this locale after a rebuild. Chrome language still
+    # comes from JAPAN_CHROME_ARGS when it is missing.
+    try:
+        locale.setlocale(locale.LC_ALL, "ja_JP.UTF-8")
+    except locale.Error:
+        return
+    os.environ["LANG"] = "ja_JP.UTF-8"
+    os.environ["LC_ALL"] = "ja_JP.UTF-8"
+
+
+def set_japan_chrome_language(user_data_dir: Path) -> None:
+    """Prefer ja-JP in an existing profile so an old en-US preference does not stick."""
+    preferences = user_data_dir / "Default" / "Preferences"
+    if not preferences.is_file():
+        return
+    try:
+        data = json.loads(preferences.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    if not isinstance(data, dict):
+        return
+    intl = data.get("intl")
+    if not isinstance(intl, dict):
+        intl = {}
+    intl["accept_languages"] = "ja-JP,ja"
+    intl["selected_languages"] = "ja-JP,ja"
+    data["intl"] = intl
+    try:
+        preferences.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        return
 
 
 def linux_chrome_args() -> list[str]:

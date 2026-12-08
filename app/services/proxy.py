@@ -172,7 +172,9 @@ def start_local_proxy() -> LocalProxy | None:
         print("Proxy    : direct (PROXY_URL is empty)")
         return None
     local = LocalProxy(upstream)
-    print(f"Proxy    : {upstream.label} via 127.0.0.1:{local.port}")
+    print(
+        f"Proxy    : {upstream.username[:4]}… {upstream.label} via 127.0.0.1:{local.port}"
+    )
     return local
 
 
