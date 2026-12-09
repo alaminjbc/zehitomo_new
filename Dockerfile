@@ -6,7 +6,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DEBIAN_FRONTEND=noninteractive \
     DISPLAY=:99 \
-    TZ=Asia/Tokyo \
     LANG=ja_JP.UTF-8 \
     LC_ALL=ja_JP.UTF-8
 
@@ -45,8 +44,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       xvfb \
     && sed -i 's/^# *\(ja_JP.UTF-8 UTF-8\)/\1/' /etc/locale.gen \
     && locale-gen ja_JP.UTF-8 \
-    && ln -sfn /usr/share/zoneinfo/Asia/Tokyo /etc/localtime \
-    && echo Asia/Tokyo >/etc/timezone \
     && rm -rf /var/lib/apt/lists/*
 
 # Google Chrome (HTTPS direct .deb — more reliable than apt http://dl.google.com)

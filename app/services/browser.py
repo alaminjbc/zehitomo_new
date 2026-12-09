@@ -7,7 +7,6 @@ import os
 import re
 import shutil
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
@@ -293,12 +292,7 @@ JAPAN_CHROME_ARGS = [
 
 
 def apply_japan_locale() -> None:
-    """Make this process and its Chrome children use Japan time."""
-    os.environ["TZ"] = "Asia/Tokyo"
-    if hasattr(time, "tzset"):
-        time.tzset()
-    # The image only has this locale after a rebuild. Chrome language still
-    # comes from JAPAN_CHROME_ARGS when it is missing.
+    """Use a Japanese locale when the OS has it. Leave the clock on the machine timezone."""
     try:
         locale.setlocale(locale.LC_ALL, "ja_JP.UTF-8")
     except locale.Error:

@@ -207,7 +207,7 @@ async def scrape_one(
     # "Done." and rotate scripts look stuck until Ctrl+C.
     apply_japan_locale()
     set_japan_chrome_language(path)
-    print("Locale   : Asia/Tokyo, Chrome ja-JP")
+    print("Locale   : Chrome ja-JP")
     local_proxy = start_local_proxy()
     chrome_args = ["--start-maximized", *linux_chrome_args(), *JAPAN_CHROME_ARGS]
     if local_proxy is not None:

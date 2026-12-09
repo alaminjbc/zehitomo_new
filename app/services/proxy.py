@@ -1,11 +1,12 @@
 """Optional HTTP proxy for Chrome.
 
-PROXY_URL in .env, for example:
+A normal run connects directly. scripts/with_proxy.sh sets PROXY_URL for one
+command, for example:
+
   http://user:password@host:8000
 
 Chrome will not send proxy username and password from --proxy-server, so this
-opens a local forwarder that adds the authentication. Leave PROXY_URL empty
-and Chrome connects directly.
+opens a local forwarder that adds the authentication.
 """
 
 from __future__ import annotations

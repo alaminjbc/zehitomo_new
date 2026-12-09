@@ -4,12 +4,6 @@
 # (compose publishes it on the host's 127.0.0.1 only — use an SSH tunnel).
 set -euo pipefail
 
-export TZ="${TZ:-Asia/Tokyo}"
-if [[ -f "/usr/share/zoneinfo/${TZ}" ]]; then
-  ln -sfn "/usr/share/zoneinfo/${TZ}" /etc/localtime
-  echo "$TZ" >/etc/timezone
-fi
-
 echo "[entrypoint] starting Xvfb on :99 ..."
 Xvfb :99 -screen 0 1440x900x24 -ac +extension GLX +render -noreset \
   >/tmp/xvfb.log 2>&1 &

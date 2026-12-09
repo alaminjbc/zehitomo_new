@@ -20,8 +20,6 @@ services:
     environment:
       PYTHONUNBUFFERED: "1"
       DISPLAY: ":99"
-      # Chrome reads this for the page clock. Recreate the container after pulling.
-      TZ: Asia/Tokyo
       # VNC=1 → x11vnc on :5900 for logging in (see usages.md). Optional VNC_PASSWORD in .env.
       VNC: "${VNC:-0}"
       # Page listens on all container interfaces; the port below stays on the host loopback.

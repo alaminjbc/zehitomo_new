@@ -87,7 +87,7 @@ def launch_chrome(user_data_dir: Path, url: str, proxy_args: list[str] | None = 
     # --no-sandbox when running as root.
     apply_japan_locale()
     set_japan_chrome_language(user_data_dir)
-    print("Locale   : Asia/Tokyo, Chrome ja-JP")
+    print("Locale   : Chrome ja-JP")
     extra = [*linux_chrome_args(), *JAPAN_CHROME_ARGS, *(proxy_args or [])]
     if extra:
         print(f"Chrome flags: {' '.join(extra)}")

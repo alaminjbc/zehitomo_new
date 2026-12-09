@@ -1,5 +1,9 @@
 {
   "cooldown_days": 3,
   "profiles": {
+    "alamin": {
+      "status": "active",
+      "last_success_at": "2026-12-08T10:40:10.868013+00:00"
+    }
   }
 }

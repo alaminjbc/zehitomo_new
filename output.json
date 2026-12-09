@@ -3,7 +3,7 @@
   "services": {
     "エアコンクリーニング": {
       "service_url": "https://www.zehitomo.com/home/cleaning/electronics-cleaning/air-conditioner-cleaner",
-      "last_profile": "tasnia",
+      "last_profile": "alamin",
       "combinations_done": {
         "combination1": {
           "steps": [
@@ -75,6 +75,64 @@
             "cost_usd": 0.26174,
             "cost_source": "browser_use",
             "cost_per_step_usd": 0.007074
+          }
+        },
+        "combination2": {
+          "combination_id": "combination2",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0011"
+            }
+          ],
+          "postal_code": "001-0011",
+          "finished_at": "2026-12-08T10:40:10.864802+00:00",
+          "profile": "alamin",
+          "extracted_contractors": [
+            {
+              "contractor_name": "有限会社ユニバースさん",
+              "location": "北海道札幌市-中央区南九条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "（株）NEXTさん",
+              "location": "北海道札幌市-北区屯田　六条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 31,
+            "prompt_tokens": 391307,
+            "completion_tokens": 30269,
+            "total_tokens": 421576,
+            "llm_calls": 32,
+            "cost_usd": 0.20114,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.006488
           }
         }
       }
