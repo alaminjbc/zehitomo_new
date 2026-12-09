@@ -3,7 +3,7 @@
   "services": {
     "エアコンクリーニング": {
       "service_url": "https://www.zehitomo.com/home/cleaning/electronics-cleaning/air-conditioner-cleaner",
-      "last_profile": "alamin",
+      "last_profile": "tasnia",
       "combinations_done": {
         "combination1": {
           "steps": [
@@ -133,6 +133,526 @@
             "cost_usd": 0.20114,
             "cost_source": "browser_use",
             "cost_per_step_usd": 0.006488
+          }
+        },
+        "combination3": {
+          "combination_id": "combination3",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0012"
+            }
+          ],
+          "postal_code": "001-0012",
+          "finished_at": "2026-12-09T04:47:10.712250+00:00",
+          "profile": "alamin",
+          "extracted_contractors": [
+            {
+              "contractor_name": "コメックスインターナショナル（株）さん",
+              "location": "北海道札幌市-手稲区新発寒　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "T-Lifeさん",
+              "location": "北海道札幌市-東区東雁来　八条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/イベント会場設営会社-t-li-o3dwNiYsb/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "有限会社ユニバースさん",
+              "location": "北海道札幌市-中央区南九条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/有限会社ユニバース-aDKT7GmpJ/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 33,
+            "prompt_tokens": 443238,
+            "completion_tokens": 35156,
+            "total_tokens": 478394,
+            "llm_calls": 34,
+            "cost_usd": 0.258356,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007829
+          }
+        },
+        "combination4": {
+          "combination_id": "combination4",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "2台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0013"
+            }
+          ],
+          "postal_code": "001-0013",
+          "finished_at": "2026-12-09T04:54:08.394404+00:00",
+          "profile": "azimon",
+          "extracted_contractors": [
+            {
+              "contractor_name": "合同会社CtoTSさん",
+              "location": "北海道札幌市-中央区南五条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "掃除屋ジャンボさん",
+              "location": "北海道石狩市花川南　九条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/荘司-昭人-56NH4JeEd/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "洗浄.com 株式会社さん",
+              "location": "北海道札幌市-中央区南五条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/荒谷-真一/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 29,
+            "prompt_tokens": 391898,
+            "completion_tokens": 36930,
+            "total_tokens": 428828,
+            "llm_calls": 30,
+            "cost_usd": 0.251386,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.008668
+          }
+        },
+        "combination5": {
+          "combination_id": "combination5",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "2台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0014"
+            }
+          ],
+          "postal_code": "001-0014",
+          "finished_at": "2026-12-09T04:59:45.280440+00:00",
+          "profile": "mustakim",
+          "extracted_contractors": [
+            {
+              "contractor_name": "良彩塗装さん",
+              "location": "北海道札幌市-白石区川下",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/良彩塗装-XGrExLQ0x/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "おそうじ本舗釧路店さん",
+              "location": "北海道釧路市昭和中央",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "株式会社NSコーポレーションさん",
+              "location": "北海道札幌市-中央区南八条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/株式会社nsコーポレーション-S_z11Gikw/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 34,
+            "prompt_tokens": 442580,
+            "completion_tokens": 31452,
+            "total_tokens": 474032,
+            "llm_calls": 35,
+            "cost_usd": 0.238958,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007028
+          }
+        },
+        "combination6": {
+          "combination_id": "combination6",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "2台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0015"
+            }
+          ],
+          "postal_code": "001-0015",
+          "finished_at": "2026-12-09T05:08:11.689667+00:00",
+          "profile": "tasnia",
+          "extracted_contractors": [
+            {
+              "contractor_name": "合同会社CtoTSさん",
+              "location": "北海道札幌市-中央区南五条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "札幌クリーンエージェント株式会社さん",
+              "location": "北海道札幌市-北区拓北　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "エアコンさん",
+              "location": "北海道札幌市-西区八軒　二条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 36,
+            "prompt_tokens": 478450,
+            "completion_tokens": 39260,
+            "total_tokens": 517710,
+            "llm_calls": 37,
+            "cost_usd": 0.267731,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007437
+          }
+        },
+        "combination7": {
+          "combination_id": "combination7",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0016"
+            }
+          ],
+          "postal_code": "001-0016",
+          "finished_at": "2026-12-09T05:30:22.268862+00:00",
+          "profile": "alamin",
+          "extracted_contractors": [
+            {
+              "contractor_name": "株式会社NSコーポレーションさん",
+              "location": "北海道札幌市-中央区南八条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/株式会社nsコーポレーション-S_z11Gikw/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "良彩塗装さん",
+              "location": "北海道札幌市-白石区川下",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/良彩塗装-XGrExLQ0x/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 32,
+            "prompt_tokens": 397110,
+            "completion_tokens": 31418,
+            "total_tokens": 428528,
+            "llm_calls": 33,
+            "cost_usd": 0.214667,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.006708
+          }
+        },
+        "combination8": {
+          "combination_id": "combination8",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0017"
+            }
+          ],
+          "postal_code": "001-0017",
+          "finished_at": "2026-12-09T05:38:35.758569+00:00",
+          "profile": "azimon",
+          "extracted_contractors": [
+            {
+              "contractor_name": "安藤商事さん",
+              "location": "北海道苫小牧市表町",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "コメックスインターナショナル（株）さん",
+              "location": "北海道札幌市-手稲区新発寒　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "札幌クリーンエージェント株式会社さん",
+              "location": "北海道札幌市-北区拓北　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 37,
+            "prompt_tokens": 495204,
+            "completion_tokens": 34389,
+            "total_tokens": 529593,
+            "llm_calls": 38,
+            "cost_usd": 0.253589,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.006854
+          }
+        },
+        "combination9": {
+          "combination_id": "combination9",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0018"
+            }
+          ],
+          "postal_code": "001-0018",
+          "finished_at": "2026-12-09T05:46:03.618038+00:00",
+          "profile": "mustakim",
+          "extracted_contractors": [
+            {
+              "contractor_name": "T-Lifeさん",
+              "location": "北海道札幌市-東区東雁来　八条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/イベント会場設営会社-t-li-o3dwNiYsb/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "洗浄.com 株式会社さん",
+              "location": "北海道札幌市-中央区南五条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/荒谷-真一/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "札幌クリーンエージェント株式会社さん",
+              "location": "北海道札幌市-北区拓北　四条",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 37,
+            "prompt_tokens": 503783,
+            "completion_tokens": 36111,
+            "total_tokens": 539894,
+            "llm_calls": 38,
+            "cost_usd": 0.267825,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.007239
+          }
+        },
+        "combination10": {
+          "combination_id": "combination10",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "001-0019"
+            }
+          ],
+          "postal_code": "001-0019",
+          "finished_at": "2026-12-09T05:53:34.151125+00:00",
+          "profile": "tasnia",
+          "extracted_contractors": [
+            {
+              "contractor_name": "クリーンアライブさん",
+              "location": "北海道札幌市-中央区南七条西",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/西村-翔-cPZ_L0Fm4/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "HR corporationさん",
+              "location": "北海道虻田郡-倶知安町南三条東",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "株式会社ヴィレッジマウンテンさん",
+              "location": "北海道北広島市大曲緑ケ丘",
+              "phone_number": "",
+              "email": "",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/アンフィニッシュ-vH5VgDVLM/pro",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "model": "gemini-3.6-flash",
+            "steps": 31,
+            "prompt_tokens": 430337,
+            "completion_tokens": 36973,
+            "total_tokens": 467310,
+            "llm_calls": 32,
+            "cost_usd": 0.251695,
+            "cost_source": "browser_use",
+            "cost_per_step_usd": 0.008119
           }
         }
       }

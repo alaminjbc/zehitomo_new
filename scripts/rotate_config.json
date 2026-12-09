@@ -2,7 +2,10 @@
   "mode": "round_robin",
   "profiles": [
     "alamin",
-    "azimon"
+    "azimon",
+    "mustakim",
+    "tasnia",
+    "hasan1"
   ],
   "service": "エアコンクリーニング",
   "options": "combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json",
